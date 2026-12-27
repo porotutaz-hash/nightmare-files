@@ -1,0 +1,13 @@
+{"lead":0.05,"tail":0.8,"lines":[
+["hook","Wait. Can a brick float?",0.12,{"who":"n"}],
+["k1","Of course I can. Watch this!",0.75,{"who":"brick"}],
+["nope","Nope. He is heavy, but small. He can't push away enough water to hold him up.",0.12,{"who":"n"}],
+["b1","Quick! Put him in a boat!",0.12,{"who":"bolt","times":[0.04,0.36,0.5,0.64,0.72,0.9]}],
+["boat","Same brick, but the wide boat pushes away much more water. And the water pushes back.",0.15,{"who":"n"}],
+["k2","I'm floating! Call me captain!",0.15,{"who":"brick"}],
+["eggs","Then the egg jumps in. And he brought his whole family.",0.15,{"who":"n"}],
+["b2","Too heavy! We're going under!",0.15,{"who":"bolt","times":[0.06,0.42,1.0,1.24,1.6]}],
+["walls","So they build the walls higher. Now the boat can sit deeper, and still stay dry.",0.2,{"who":"n"}],
+["ship","That's how steel ships float, even when they weigh more than two hundred thousand tons.",0.2,{"who":"n"}],
+["k3","Uh, Bolt? Why are my feet wet?",0.15,{"who":"brick"}],
+["vote","There's a hole! Do they, A, plug it with Brick? Or B, throw something overboard?",0.1,{"who":"n"}]]}

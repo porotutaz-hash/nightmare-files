@@ -3,15 +3,15 @@
 Chaîne YouTube Shorts @BoltVsBrick. Vidéos en anglais, réponses au propriétaire en français, simples et directes.
 Bolt (boulon optimiste) contre Brick (brique têtue). Histoires animées avec de la vraie physique, qui s'arrêtent sur un choix A ou B.
 
-## Où on en est (27 décembre 2026)
-- Publiées : `hv2IN_xy4M8` (la voiture qui casse) et `jZAq_E0Eajc` (The Bridge, partie 1).
-- À faire : **The Bridge, partie 2**. Relire les commentaires de la partie 1 avant d'écrire.
-- Votes au 27/12 à 19 h 40 : B 1, A 0, « C » 1, et une idée : marcher et sauter doucement au-dessus du trou. Ne pas faire croire à un gros vote.
-- Fin de la partie 1 : un câble a déjà cassé, le dernier perd ses fils, une planche manque, la plaque dit « Built by Brick », l'œuf est avec eux.
-- Piste : B gagne, ils ne bougent plus. Le pont balance. Nouveau choix : A couper un câble, B ajouter du poids. Partie 3 : Brick avoue ou se tait. Partie 4 : sauvetage et vraie physique.
+## Où on en est (28 décembre 2026)
+- Publiées : `hv2IN_xy4M8` (la voiture), `jZAq_E0Eajc` (The Bridge 1), `twBWmOPIBYY` (The Bridge 2).
+- Programmées dans PostWharf, à 19 h (Paris) : 28/12 The Bridge 3 (fin), 29/12 la maison et le séisme (`ep05`), 30/12 Can a Brick Float (`ep06`).
+- Après chaque sortie : playlist pour The Bridge 3, commentaire de vote, import du `.srt`.
+- Votes à suivre : `ep05` A inondation / B tornade ; `ep06` A boucher le trou / B jeter quelque chose.
+- Format actuel : une histoire complète par vidéo (« Can you build... ? »), problème, solution, nouveau problème, exemple réel, vote A/B. Shorts seulement.
 
 ## Règles
-- Montrer chaque vidéo au propriétaire et attendre son accord avant de publier.
+- Depuis le 28/12, le propriétaire laisse Claude publier quand il le juge bon. Lui dire ce qui est programmé et quand.
 - 30 à 45 s, 1080x1920, 30 images/s. Il se passe quelque chose dès la première seconde.
 - Ne pas changer l'apparence des personnages. Vérifier chaque fait de physique.
 - Nouvelles scènes à chaque épisode : YouTube ne monétise pas le contenu fabriqué à la chaîne.
