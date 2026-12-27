@@ -1,0 +1,17 @@
+{"title":"He Built a Car That Breaks on Purpose","voice":"am_michael","speed":1.13,"lead":0.12,"tail":0.12,"lines":[
+["hook","This car is built to break.",0.12],
+["hook2","And that's exactly why you want to be inside it.",0.25],
+["brick","Brick builds his car out of solid steel. Nothing bends.",0.18],
+["bolt","Bolt builds one with a nose as soft as a soda can.",0.15],
+["kick","Brick kicks it. It dents. He can't stop laughing.",0.3],
+["setup","So they test it. One wall. 35 miles an hour. And one raw egg in each driver's seat.",0.2,"So they test it. One wall. Thirty-five miles an hour. And one raw egg in each driver's seat."],
+["run1","Brick goes first.",0.95],
+["ok1","Not a scratch on the car!",0.25],
+["egg1","But the egg? Breakfast.",0.3],
+["run2","Now, Bolt.",0.95],
+["wreck","His car is destroyed.",0.25],
+["egg2","But the door falls off, and the egg rolls out. Perfect.",0.3],
+["why1","Here's why. The steel car stopped in 4 inches, so the egg took over 100 Gs at once.",0.15,"Here's why. The steel car stopped in four inches, so the egg took over a hundred gees, at once."],
+["why2","The soft nose crushed for 2 feet. Same crash. One sixth of the force.",0.2,"The soft nose crushed for two feet. Same crash. One sixth of the force."],
+["name","It's called a crumple zone, and nearly every modern car has one.",0.2],
+["end","The car dies, so you don't.",0.1]]}
