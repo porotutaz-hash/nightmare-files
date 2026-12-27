@@ -15,14 +15,14 @@ for id_,cap,gap,*o in S['lines']:
     a=a[keep]
     sp=o.get('speed',1.0)
     if sp!=1:
-        import subprocess;sf.write('/tmp/x.wav',a,SR);subprocess.check_call(f'ffmpeg -y -v error -i /tmp/x.wav -af rubberband=tempo={sp} /tmp/y.wav',shell=True);a,_=sf.read('/tmp/y.wav')
+        import subprocess;sf.write('_x.wav',a,SR);subprocess.check_call(f'ffmpeg -y -v error -i _x.wav -af rubberband=tempo={sp} _y.wav',shell=True);a,_=sf.read('_y.wav')
     r=np.sqrt((a[np.abs(a)>.02]**2).mean());a=np.tanh(a*.17/r*1.0);a=a/max(1,abs(a).max()/.95)
     fd=240;a[:fd]*=np.linspace(0,1,fd);a[-fd:]*=np.linspace(1,0,fd)
     d=len(a)/SR;ws=cap.split();times=None
     try:
         q=a
         if o.get('who')=='bolt':
-            import subprocess;sf.write('/tmp/x.wav',a,SR);subprocess.check_call('ffmpeg -y -v error -i /tmp/x.wav -af rubberband=pitch=0.75 /tmp/y.wav',shell=True);q,_=sf.read('/tmp/y.wav')
+            import subprocess;sf.write('_x.wav',a,SR);subprocess.check_call('ffmpeg -y -v error -i _x.wav -af rubberband=pitch=0.75 _y.wav',shell=True);q,_=sf.read('_y.wav')
         p=(resample_poly(q,1,3)*28000).astype('<i2').tobytes();dec=Decoder(lm=None,loglevel='FATAL')
         dec.set_align_text(re.sub(r"[^a-z' ]",'',cap.lower()));dec.start_utt();dec.process_raw(p,full_utt=True);dec.end_utt()
         w=[(s.word,s.start_frame/100) for s in dec.seg() if s.word[0] not in '<[']

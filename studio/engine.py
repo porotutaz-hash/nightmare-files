@@ -125,7 +125,7 @@ def pop(c,s,x,y,size,t,t0,col=YEL,r=-.08,lw=22,hold=9):
 # ---------- timing, captions, render ----------
 class Ep:
     def __init__(s,name):
-        d=json.load(open(f'{name}_t.json'));s.name=name;s.T=d['T'];s.segs=d['segs'];s.F=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf',92);s.caps=[];s.cache={}
+        d=json.load(open(f'{name}_t.json'));s.name=name;s.T=d['T'];s.segs=d['segs'];s.F=ImageFont.truetype(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'fonts','Anton-Regular.ttf'),92);s.caps=[];s.cache={}
         for g in s.segs:
             w=g['text'].split();k=[len(x)+1.5+(3.5 if x[-1] in'.,!?' else 0) for x in w];tot=sum(k)-(3.5 if w[-1][-1] in'.,!?' else 0);t=g['start'];b=[]
             for i,(x,q) in enumerate(zip(w,k)):
