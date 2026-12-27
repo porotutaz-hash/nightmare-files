@@ -1,0 +1,156 @@
+//@version=6
+indicator("Sessions de trading - Hauts & Bas", shorttitle = "Sessions H/B", overlay = true, max_boxes_count = 200, max_lines_count = 500, max_labels_count = 200)
+
+// ───────────── Réglages ─────────────
+// Les heures sont en heure LOCALE de chaque place : l'heure d'été/hiver est gérée automatiquement.
+G_SYD = "Sydney"
+G_TOK = "Tokyo"
+G_LON = "Londres"
+G_US  = "Américaine (New York)"
+G_AFF = "Affichage"
+
+sydOn  = input.bool(true, "Afficher", group = G_SYD, inline = "syd")
+sydCol = input.color(#00BCD4, "", group = G_SYD, inline = "syd")
+sydHrs = input.session("0700-1600", "", group = G_SYD, inline = "syd")
+
+tokOn  = input.bool(true, "Afficher", group = G_TOK, inline = "tok")
+tokCol = input.color(#E040A0, "", group = G_TOK, inline = "tok")
+tokHrs = input.session("0900-1800", "", group = G_TOK, inline = "tok")
+
+lonOn  = input.bool(true, "Afficher", group = G_LON, inline = "lon")
+lonCol = input.color(#2979FF, "", group = G_LON, inline = "lon")
+lonHrs = input.session("0800-1700", "", group = G_LON, inline = "lon")
+
+usOn  = input.bool(true, "Afficher", group = G_US, inline = "us")
+usCol = input.color(#FF6D00, "", group = G_US, inline = "us")
+usHrs = input.session("0800-1700", "", group = G_US, inline = "us")
+
+nbHist   = input.int(3, "Sessions visibles par place", minval = 1, maxval = 40, group = G_AFF, tooltip = "Les sessions plus anciennes sont effacées pour garder un graphique propre.")
+showName = input.bool(true, "Nom des sessions", group = G_AFF)
+showExt  = input.bool(true, "Prolonger les derniers hauts/bas", group = G_AFF, tooltip = "Prolonge en pointillés le haut et le bas de la dernière session terminée. La ligne s'arrête dès que le prix la dépasse.")
+fillTr   = input.int(93, "Transparence du fond (%)", minval = 70, maxval = 100, group = G_AFF)
+
+// ───────────── Types ─────────────
+// Une session dessinée : zone + haut + bas + nom
+type Zone
+    box   bx
+    line  hiLn
+    line  loLn
+    label lb
+    float hi
+    float lo
+
+// Un niveau prolongé après la fin de la session
+type Level
+    line  ln
+    label lb
+    float price
+    bool  isHigh
+    bool  live
+
+// Une place boursière et son état
+type Market
+    string      name
+    color       col
+    array<Zone> zones
+    bool        active = false
+    Level       hiLv
+    Level       loLv
+
+// ───────────── Fonctions ─────────────
+deleteZone(Zone z) =>
+    box.delete(z.bx)
+    line.delete(z.hiLn)
+    line.delete(z.loLn)
+    label.delete(z.lb)
+
+deleteLevel(Level lv) =>
+    if not na(lv)
+        line.delete(lv.ln)
+        label.delete(lv.lb)
+
+newLevel(string txt, color col, float price, bool isHigh) =>
+    line ln = line.new(bar_index - 1, price, bar_index, price, color = color.new(col, 25), style = line.style_dotted, width = 1)
+    label lb = label.new(bar_index, price, txt, style = label.style_label_left, color = color.new(col, 100), textcolor = col, size = size.small)
+    Level.new(ln, lb, price, isHigh, true)
+
+// Fait avancer un niveau jusqu'à la bougie actuelle, et le fige s'il est dépassé
+updateLevel(Level lv) =>
+    if not na(lv)
+        if lv.live
+            line.set_x2(lv.ln, bar_index)
+            label.set_x(lv.lb, bar_index + 1)
+            if (lv.isHigh and high > lv.price) or (not lv.isHigh and low < lv.price)
+                lv.live := false
+                label.delete(lv.lb)
+
+newZone(string name, color col) =>
+    box bx = box.new(bar_index, high, bar_index, low, border_color = color.new(col, 70), border_width = 1, border_style = line.style_dotted, bgcolor = color.new(col, fillTr))
+    line hiLn = line.new(bar_index, high, bar_index, high, color = col, width = 2)
+    line loLn = line.new(bar_index, low, bar_index, low, color = col, width = 2)
+    label lb = showName ? label.new(bar_index, high, name, style = label.style_label_lower_left, color = color.new(col, 100), textcolor = col, size = size.small) : na
+    Zone.new(bx, hiLn, loLn, lb, high, low)
+
+updateZone(Zone z) =>
+    z.hi := math.max(z.hi, high)
+    z.lo := math.min(z.lo, low)
+    box.set_top(z.bx, z.hi)
+    box.set_bottom(z.bx, z.lo)
+    box.set_right(z.bx, bar_index)
+    line.set_xy2(z.hiLn, bar_index, z.hi)
+    line.set_y1(z.hiLn, z.hi)
+    line.set_xy2(z.loLn, bar_index, z.lo)
+    line.set_y1(z.loLn, z.lo)
+    label.set_y(z.lb, z.hi)
+
+// Un trou de cotation de 6 h ou plus sépare deux sessions
+// (actions : la bougie qui suit la clôture est déjà celle du lendemain)
+bool gap = nz(time - time[1]) >= 6 * 60 * 60 * 1000
+
+updateMarket(Market m, bool inSession) =>
+    bool isEnd = m.active and (not inSession or gap)
+    bool isNew = inSession and (not m.active or gap)
+
+    if isEnd and showExt
+        Zone done = m.zones.last()
+        deleteLevel(m.hiLv)
+        deleteLevel(m.loLv)
+        m.hiLv := newLevel(m.name + " haut", m.col, done.hi, true)
+        m.loLv := newLevel(m.name + " bas", m.col, done.lo, false)
+
+    if isNew
+        m.zones.push(newZone(m.name, m.col))
+        if m.zones.size() > nbHist
+            deleteZone(m.zones.shift())
+    else if inSession
+        updateZone(m.zones.last())
+
+    updateLevel(m.hiLv)
+    updateLevel(m.loLv)
+    m.active := inSession
+    m.active
+
+// ───────────── Calcul ─────────────
+// Au-delà de 1 h, les bougies sont trop larges pour délimiter les sessions
+bool tfOk = timeframe.isintraday and timeframe.in_seconds() <= 3600
+string DAYS = ":23456" // lundi à vendredi, en heure locale
+
+bool inSyd = tfOk and sydOn and not na(time(timeframe.period, sydHrs + DAYS, "Australia/Sydney"))
+bool inTok = tfOk and tokOn and not na(time(timeframe.period, tokHrs + DAYS, "Asia/Tokyo"))
+bool inLon = tfOk and lonOn and not na(time(timeframe.period, lonHrs + DAYS, "Europe/London"))
+bool inUs  = tfOk and usOn and not na(time(timeframe.period, usHrs + DAYS, "America/New_York"))
+
+var Market syd = Market.new("Sydney", sydCol, array.new<Zone>())
+var Market tok = Market.new("Tokyo", tokCol, array.new<Zone>())
+var Market lon = Market.new("Londres", lonCol, array.new<Zone>())
+var Market us  = Market.new("New York", usCol, array.new<Zone>())
+
+updateMarket(syd, inSyd)
+updateMarket(tok, inTok)
+updateMarket(lon, inLon)
+updateMarket(us, inUs)
+
+// ───────────── Message si l'unité de temps est trop grande ─────────────
+if barstate.islast and not tfOk
+    var table msg = table.new(position.top_right, 1, 1)
+    table.cell(msg, 0, 0, "Sessions : passez en 1 h ou moins", text_color = color.gray, text_size = size.small)
