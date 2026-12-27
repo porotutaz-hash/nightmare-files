@@ -1,0 +1,12 @@
+{"lead":0.05,"tail":0.7,"lines":[
+["hook","The egg is falling! They have three seconds.",0.10,{"who":"n"}],
+["b1","Brick! Grab the cable!",0.10,{"who":"bolt"}],
+["k1","Not on my bridge!",0.45,{"who":"brick"}],
+["soft","But a hard catch breaks an egg. So he catches it soft, and slow.",0.45,{"who":"n"}],
+["k2","Got him! Now tie it down!",0.15,{"who":"brick"}],
+["tri","You picked B. The cable, the cliff and the bridge make a triangle.",0.15,{"who":"n"}],
+["push","Push a square, it folds. Push a triangle, it holds.",0.20,{"who":"n"}],
+["b2","We stopped moving! It works!",0.20,{"who":"bolt","times":[0.02,0.31,0.63,1.27,1.57]}],
+["real","The real bridge was rebuilt in nineteen fifty, full of triangles. It still stands today.",0.20,{"who":"n"}],
+["k3","Fine. I built it wrong. Next time, I'll build a house.",0.12,{"who":"brick"}],
+["b3","Oh no. Subscribe, before he starts!",0.1,{"who":"bolt","times":[0.02,0.35,0.94,1.78,2.13,2.44]}]]}
