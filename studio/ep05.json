@@ -1,0 +1,14 @@
+{"lead":0.05,"tail":0.8,"lines":[
+["hook","Can you build a house that an earthquake can't break?",0.12,{"who":"n"}],
+["k1","Easy. Bricks. Lots of bricks.",0.15,{"who":"brick"}],
+["quake","The ground jumps sideways. The heavy house tries to stay still. So it cracks.",0.45,{"who":"n"}],
+["k2","My beautiful house!",0.15,{"who":"brick"}],
+["b1","Don't fight the ground. Let it slide!",0.12,{"who":"bolt","times":[0.0,0.36,0.74,0.84,1.2,1.32,1.68]}],
+["balls","So Bolt puts the house on steel balls. The ground moves. The house doesn't.",0.25,{"who":"n"}],
+["k3","Uh, Bolt? It's rolling away!",0.12,{"who":"brick"}],
+["wind","New problem. One gust of wind, and the whole house leaves.",0.15,{"who":"n"}],
+["b2","Put the balls in bowls!",0.12,{"who":"bolt","times":[0.0,0.36,0.56,1.0,1.28]}],
+["bowl","Now the house slides up the side, and gravity pulls it back to the middle.",0.2,{"who":"n"}],
+["real","San Francisco airport really does this. Its terminal sits on two hundred sixty seven steel bowls.",0.18,{"who":"n"}],
+["k4","Ha! Nothing can hurt my house now!",0.2,{"who":"brick"}],
+["vote","What hits it next? A, a flood. Or B, a tornado?",0.1,{"who":"n"}]]}
