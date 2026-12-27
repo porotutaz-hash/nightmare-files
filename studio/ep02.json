@@ -1,0 +1,12 @@
+{"lead":0.05,"tail":0.35,"lines":[
+["hook","This bridge is about to break. And the only one who can save them, is the one who built it wrong.",0.35,{"who":"n"}],
+["b1","Uh, Brick? Did you hear that crack?",0.12,{"who":"bolt"}],
+["k1","Relax. This bridge could hold a truck.",0.95,{"who":"brick"}],
+["k2","Okay. New plan. We run!",0.10,{"who":"brick"}],
+["b2","No! Stop! Don't move!",0.22,{"who":"bolt","times":[0.06,0.55,1.13,1.39]}],
+["run","Bolt is right to panic. When you run, each step hits the bridge with more than twice your weight.",0.18,{"who":"n"}],
+["cable","But staying is not safe either. That is the last cable. And it is tearing, one wire at a time.",0.25,{"who":"n"}],
+["k3","Bolt, who built this thing?",0.15,{"who":"brick"}],
+["b3","There's a name on it. Wait. Brick?!",0.75,{"who":"bolt","times":[0,0.12,0.22,0.30,0.50,0.67,1.00,1.40]}],
+["choice","You decide. A, they run. B, they don't move.",0.15,{"who":"n"}],
+["vote","Comment A or B. The winner is part two.",0.1,{"who":"n"}]]}
