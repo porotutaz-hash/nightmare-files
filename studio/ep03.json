@@ -1,0 +1,12 @@
+{"lead":0.05,"tail":0.75,"lines":[
+["hook","Nobody move! This bridge has one cable left.",0.12,{"who":"n"}],
+["b1","Brick! You built this bridge?!",0.10,{"who":"bolt"}],
+["k1","It was my first one! It's fine!",0.30,{"who":"brick"}],
+["pick","You picked B. They don't move. Smart. Until the wind shows up.",0.55,{"who":"n"}],
+["k2","We're not moving! Why is it moving?!",0.15,{"who":"brick"}],
+["swing","It's like pushing a kid on a swing. Small pushes, at the right moment, make huge swings.",0.15,{"who":"n"}],
+["tac","In nineteen forty, wind shook a giant bridge to pieces.",0.25,{"who":"n"}],
+["b2","I can tie it down! With the broken cable!",0.10,{"who":"bolt"}],
+["k3","That's insane! Just jump the gap!",0.25,{"who":"brick"}],
+["choice","You decide. A, they jump. B, they tie it down.",0.15,{"who":"n"}],
+["vote","Comment A or B. You write part three.",0.1,{"who":"n"}]]}
