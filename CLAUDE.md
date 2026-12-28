@@ -1,14 +1,17 @@
 # Bolt vs Brick : reprise du projet
 
 Chaîne YouTube Shorts @BoltVsBrick. Vidéos en anglais, réponses au propriétaire en français, simples et directes.
-Bolt (boulon optimiste) contre Brick (brique têtue). Histoires animées avec de la vraie physique, qui s'arrêtent sur un choix A ou B.
+Bolt (boulon) contre Brick (brique têtue), et l'œuf. Duels animés avec de la vraie physique : un défi, deux camps, un gagnant.
 
 ## Où on en est (28 décembre 2026)
 - Publiées : `hv2IN_xy4M8` (la voiture), `jZAq_E0Eajc` (The Bridge 1), `twBWmOPIBYY` (The Bridge 2).
 - Programmées dans PostWharf (Paris) : 28/12 19 h The Bridge 3 (fin), 28/12 21 h 30 la maison et le séisme (`ep05`), 29/12 19 h Can a Brick Float (`ep06`), 30/12 19 h la boule dans la tour (`ep07`).
 - Après chaque sortie : playlist pour The Bridge 3, commentaire de vote, import du `.srt`.
 - Votes à suivre : `ep05` A inondation / B tornade ; `ep06` A boucher le trou / B jeter quelque chose ; `ep07` A creuser sous le côté haut / B tirer avec des câbles.
-- Format actuel : une histoire complète par vidéo (« Can you build... ? »), problème, solution, nouveau problème, exemple réel, vote A/B. Shorts seulement.
+- **Nouveau format (28/12 au soir)** : un duel complet par vidéo, duel visible dès la première image, gagnant révélé à la fin, plus de vote A/B ni de suite. Le gagnant et le type de défi changent. Shorts seulement, 25 à 50 s.
+- `ep08` (« 1 Egg vs a Truck: Tug of War ») est rendue, EN ATTENTE DE L'ACCORD du propriétaire. Suivantes : la porte contre le géant, puis le pont de glace à la sciure.
+- Stratégie, 30 idées et plan 90 jours : https://claude.ai/artifact/Ya2yuxgD6p7KowE9xdhkhZ
+- Vérifier la concurrence d'un sujet par l'API YouTube avant de le produire.
 
 ## Reprise dans Claude Code (depuis le 28/12/2026)
 Au premier lancement, dans l'ordre :
@@ -23,7 +26,7 @@ Identifiants : chaîne YouTube `UChD57WX_jyo2yh-u8X2s-qg`, playlist des vidéos 
 Si la limite de 20 posts PostWharf approche, prévenir le propriétaire : il est d'accord pour passer par YouTube Studio dans son Chrome. Envoi de vidéo par Chrome jamais testé.
 
 ## Règles
-- Depuis le 28/12, le propriétaire laisse Claude publier quand il le juge bon. Lui dire ce qui est programmé et quand.
+- Depuis le 28/12 à 22 h, accord explicite du propriétaire OBLIGATOIRE avant : publier ou programmer une vidéo, changer le nom ou la bannière, supprimer une vidéo, tout changement irréversible. Pas de robots ni de faux engagement.
 - 30 à 45 s, 1080x1920, 30 images/s. Il se passe quelque chose dès la première seconde.
 - Ne pas changer l'apparence des personnages. Vérifier chaque fait de physique.
 - Nouvelles scènes à chaque épisode : YouTube ne monétise pas le contenu fabriqué à la chaîne.
@@ -31,13 +34,13 @@ Si la limite de 20 posts PostWharf approche, prévenir le propriétaire : il est
 - Aucun mot de passe, clé ou jeton dans ce dépôt : il est public.
 
 ## Fabrication (dossier `studio/`)
-Exemple à jour : `ep07.json` et `ep07.py`. Remplacer `ep08` par le numéro voulu.
-1. Écrire `ep08.json` sur le modèle de `ep07.json` : `[id, texte, pause, {"who": "n|bolt|brick"}]`.
+Exemple à jour : `ep08.json` et `ep08.py` (couverture : `ep08_art.py`). Dans les étapes, remplacer `ep08` par le numéro voulu.
+1. Écrire `ep08.json` sur le modèle du dernier épisode : `[id, texte, pause, {"who": "n|bolt|brick"}]`.
 2. Générer chaque réplique avec VoiceStudio (`generate_speech`, moteur VoxCPM2, `trim_engine_silence: true`, `instruct` pour l'émotion). Ne pas utiliser OmniVoice : usage commercial interdit.
    - Narrator `a35f19ee`, Bolt `82fcb42e`, Brick `19e02eb5`
 3. Enregistrer en `voix/ep08_<id>.wav`. `vs_decode.py resultat.txt sortie.wav` décode un résultat en base64.
 4. `python assemble.py ep08` : piste voix et minutage des mots. Si l'alignement échoue pour Bolt (voix très aiguë), donner `"times"` à la main.
-5. Copier `ep07.py` en `ep08.py`, écrire de nouvelles scènes. `t` dessine une planche de contrôle, `r` fait le rendu.
+5. Copier le dernier script en `ep08.py`, écrire de nouvelles scènes. `t` dessine une planche de contrôle, `r` fait le rendu.
 6. Préparer aussi un fichier `.srt` exact : les sous-titres automatiques avaient compris « crap » pour « crack ».
 
 Outils : ffmpeg avec rubberband (`winget install Gyan.FFmpeg`) et `pip install -r studio/requirements.txt`. `engine.py` accepte pycairo (roue Windows avec Cairo incluse) ou cairocffi, et charge la police Anton tout seul. Testé sous Linux avec pycairo et des processus « spawn » ; à confirmer sous Windows.

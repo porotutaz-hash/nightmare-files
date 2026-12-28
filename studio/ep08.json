@@ -1,0 +1,12 @@
+{"lead":0.05,"tail":0.5,"lines":[
+["hook","This egg is about to beat Brick at tug of war.",0.12,{"who":"n"}],
+["brag","Ha! I weigh more than his whole family!",0.35,{"who":"brick"}],
+["r1","Round one. Yeah. That went badly.",0.12,{"who":"n"}],
+["idea","Hey, egg! Loop it around the pole!",0.12,{"who":"bolt"}],
+["loop1","One loop. The rope squeezes the pole, and the egg can hold six times more.",0.45,{"who":"n"}],
+["truck","Okay, that's cheating. I'm getting my truck.",0.3,{"who":"brick"}],
+["loop3","So the egg adds two more loops. Three loops. Almost three hundred times more.",0.25,{"who":"n"}],
+["why","Why is it not moving?!",0.3,{"who":"brick"}],
+["ships","Sailors use this trick to hold giant ships.",0.3,{"who":"n"}],
+["pole","The egg never let go. The pole did.",0.45,{"who":"n"}],
+["won","So, I won. Right? I won?",0.1,{"who":"brick"}]]}
