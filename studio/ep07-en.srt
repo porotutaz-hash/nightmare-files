@@ -89,23 +89,3 @@ Perfect.
 23
 00:00:28,254 --> 00:00:29,824
 Uh, why are we leaning?
-
-24
-00:00:29,974 --> 00:00:31,154
-The ground is sinking!
-
-25
-00:00:31,154 --> 00:00:32,064
-You decide.
-
-26
-00:00:32,064 --> 00:00:33,954
-A, dig under the high side.
-
-27
-00:00:33,954 --> 00:00:35,634
-Or B, pull it with cables.
-
-28
-00:00:35,634 --> 00:00:37,192
-Comment A or B!
