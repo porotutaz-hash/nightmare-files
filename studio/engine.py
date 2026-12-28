@@ -1,5 +1,10 @@
 # Bolt vs Brick engine: characters, props, captions, sound. 1080x1920 @30
-import json,math,os,subprocess,sys,numpy as np,cairocffi as C
+import json,math,os,subprocess,sys,numpy as np
+try:import cairocffi as C
+except(ImportError,OSError):import cairo as C   # pycairo: its Windows wheel includes the Cairo library
+FONT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts','Anton-Regular.ttf')
+if os.name=='nt':   # make Anton usable by Cairo in this process without installing it
+    import ctypes;ctypes.windll.gdi32.AddFontResourceExW(FONT,0x10,0)
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS=1080,1920,30;GY=1330
 INK=(.09,.09,.13);P=math.pi
@@ -125,7 +130,7 @@ def pop(c,s,x,y,size,t,t0,col=YEL,r=-.08,lw=22,hold=9):
 # ---------- timing, captions, render ----------
 class Ep:
     def __init__(s,name):
-        d=json.load(open(f'{name}_t.json'));s.name=name;s.T=d['T'];s.segs=d['segs'];s.F=ImageFont.truetype(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'fonts','Anton-Regular.ttf'),92);s.caps=[];s.cache={}
+        d=json.load(open(f'{name}_t.json'));s.name=name;s.T=d['T'];s.segs=d['segs'];s.F=ImageFont.truetype(FONT,92);s.caps=[];s.cache={}
         for g in s.segs:
             w=g['text'].split();k=[len(x)+1.5+(3.5 if x[-1] in'.,!?' else 0) for x in w];tot=sum(k)-(3.5 if w[-1][-1] in'.,!?' else 0);t=g['start'];b=[]
             for i,(x,q) in enumerate(zip(w,k)):
@@ -162,13 +167,13 @@ class Ep:
         draw,i,f0,f1=a;tmp=f'{s.name}_p{i}.tmp.mp4'
         p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 17 -threads 1 -pix_fmt yuv420p {tmp}'.split(),stdin=subprocess.PIPE)
         for f in range(f0,f1):p.stdin.write(s.frame(draw,f/FPS).tobytes())
-        p.stdin.close();assert p.wait()==0;os.rename(tmp,f'{s.name}_p{i}.mp4')
+        p.stdin.close();assert p.wait()==0;os.replace(tmp,f'{s.name}_p{i}.mp4')
     def render(s,draw,wav,outp,n=8):
         from multiprocessing import Pool
         N=round(s.T*FPS);cut=[N*i//n for i in range(n+1)]
         with Pool(2) as p:p.map(s.part,[(draw,i,cut[i],cut[i+1]) for i in range(n)],chunksize=1)
         open(f'{s.name}.txt','w').write(''.join(f"file '{s.name}_p{i}.mp4'\n" for i in range(n)))
-        subprocess.check_call(f'ffmpeg -y -v error -f concat -i {s.name}.txt -i {wav} -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart tmp_{s.name}.mp4',shell=True);os.rename(f'tmp_{s.name}.mp4',outp)
+        subprocess.check_call(f'ffmpeg -y -v error -f concat -i {s.name}.txt -i {wav} -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart tmp_{s.name}.mp4',shell=True);os.replace(f'tmp_{s.name}.mp4',outp)
 # ---------- sound ----------
 SR=48000
 class Snd:

@@ -12,10 +12,11 @@ Bolt (boulon optimiste) contre Brick (brique têtue). Histoires animées avec de
 
 ## Reprise dans Claude Code (depuis le 28/12/2026)
 Au premier lancement, dans l'ordre :
+0. Si le dossier n'a pas de `.git` : `git init -b main`, `git remote add origin https://github.com/porotutaz-hash/nightmare-files.git`, `git fetch`, puis `git reset --hard origin/main` (garde les fichiers non versionnés). Pour envoyer, le propriétaire se connecte lui-même à GitHub.
 1. Lire le coffre Obsidian `brain` (dossier utilisateur) : `YouTube/voice.md` avant d'écrire, et `Projets/Bolt vs Brick.md`, à tenir à jour.
 2. Vérifier que les outils `voicestudio` répondent (`check_health`). S'ils manquent, reprendre l'entrée `voicestudio` de `%APPDATA%\Claude\claude_desktop_config.json` et l'ajouter avec `claude mcp add-json`. VoiceStudio doit être ouvert.
 3. Vérifier PostWharf (chaîne `ch_1d999e8db343`) et Zapier YouTube.
-4. Installer les outils de rendu (voir « Fabrication »), puis fabriquer un court test avant un vrai épisode.
+4. Installer les outils de rendu (voir « Fabrication »), puis tester dans `studio/` : `python ep06.py t 3 20`, puis `python ep06.py r`. Sur le PC du propriétaire, les prises de voix et `ep06_t.json` sont déjà là (non versionnées).
 5. Lire la file PostWharf AVANT de programmer quoi que ce soit, pour ne jamais publier deux fois.
 
 Identifiants : chaîne YouTube `UChD57WX_jyo2yh-u8X2s-qg`, playlist des vidéos `UUhD57WX_jyo2yh-u8X2s-qg`. Vidéos d'horreur `alNRDsbcjCw` et `-M3zeV4vdKI` : les laisser privées.
@@ -39,7 +40,7 @@ Exemple à jour : `ep06.json` et `ep06.py`. Remplacer `ep07` par le numéro voul
 5. Copier `ep06.py` en `ep07.py`, écrire de nouvelles scènes. `t` dessine une planche de contrôle, `r` fait le rendu.
 6. Préparer aussi un fichier `.srt` exact : les sous-titres automatiques avaient compris « crap » pour « crack ».
 
-Outils : ffmpeg (avec rubberband) et `pip install cairocffi pillow numpy scipy soundfile pocketsphinx`. Sous Windows, cairocffi a besoin de la bibliothèque Cairo ; WSL est souvent plus simple.
+Outils : ffmpeg avec rubberband (`winget install Gyan.FFmpeg`) et `pip install -r studio/requirements.txt`. `engine.py` accepte pycairo (roue Windows avec Cairo incluse) ou cairocffi, et charge la police Anton tout seul. Testé sous Linux avec pycairo et des processus « spawn » ; à confirmer sous Windows.
 L'épisode 1 utilise Kokoro (`tts.py`), dont les modèles ne sont pas dans le dépôt.
 
 ## Publication

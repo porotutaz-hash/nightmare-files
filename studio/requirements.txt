@@ -1,0 +1,6 @@
+pycairo
+pillow
+numpy
+scipy
+soundfile
+pocketsphinx
