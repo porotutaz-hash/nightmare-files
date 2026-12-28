@@ -16,7 +16,7 @@ Au premier lancement, dans l'ordre :
 1. Lire le coffre Obsidian `brain` (dossier utilisateur) : `YouTube/voice.md` avant d'écrire, et `Projets/Bolt vs Brick.md`, à tenir à jour.
 2. Vérifier que les outils `voicestudio` répondent (`check_health`). S'ils manquent, reprendre l'entrée `voicestudio` de `%APPDATA%\Claude\claude_desktop_config.json` et l'ajouter avec `claude mcp add-json`. VoiceStudio doit être ouvert.
 3. Vérifier PostWharf (chaîne `ch_1d999e8db343`) et Zapier YouTube.
-4. Installer les outils de rendu (voir « Fabrication »), puis tester dans `studio/` : `python ep06.py t 3 20`, puis `python ep06.py r`. Sur le PC du propriétaire, les prises de voix et `ep06_t.json` sont déjà là (non versionnées).
+4. Installer les outils de rendu (voir « Fabrication »), puis tester dans `studio/` : `python ep06.py t 3 20`, puis `python ep06.py r`. Sur le PC du propriétaire, `ep06_voice.wav` et `ep06_t.json` sont déjà là (non versionnés), pour tester sans refaire les voix.
 5. Lire la file PostWharf AVANT de programmer quoi que ce soit, pour ne jamais publier deux fois.
 
 Identifiants : chaîne YouTube `UChD57WX_jyo2yh-u8X2s-qg`, playlist des vidéos `UUhD57WX_jyo2yh-u8X2s-qg`. Vidéos d'horreur `alNRDsbcjCw` et `-M3zeV4vdKI` : les laisser privées.
