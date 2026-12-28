@@ -10,6 +10,17 @@ Bolt (boulon optimiste) contre Brick (brique têtue). Histoires animées avec de
 - Votes à suivre : `ep05` A inondation / B tornade ; `ep06` A boucher le trou / B jeter quelque chose.
 - Format actuel : une histoire complète par vidéo (« Can you build... ? »), problème, solution, nouveau problème, exemple réel, vote A/B. Shorts seulement.
 
+## Reprise dans Claude Code (depuis le 28/12/2026)
+Au premier lancement, dans l'ordre :
+1. Lire le coffre Obsidian `brain` (dossier utilisateur) : `YouTube/voice.md` avant d'écrire, et `Projets/Bolt vs Brick.md`, à tenir à jour.
+2. Vérifier que les outils `voicestudio` répondent (`check_health`). S'ils manquent, reprendre l'entrée `voicestudio` de `%APPDATA%\Claude\claude_desktop_config.json` et l'ajouter avec `claude mcp add-json`. VoiceStudio doit être ouvert.
+3. Vérifier PostWharf (chaîne `ch_1d999e8db343`) et Zapier YouTube.
+4. Installer les outils de rendu (voir « Fabrication »), puis fabriquer un court test avant un vrai épisode.
+5. Lire la file PostWharf AVANT de programmer quoi que ce soit, pour ne jamais publier deux fois.
+
+Identifiants : chaîne YouTube `UChD57WX_jyo2yh-u8X2s-qg`, playlist des vidéos `UUhD57WX_jyo2yh-u8X2s-qg`. Vidéos d'horreur `alNRDsbcjCw` et `-M3zeV4vdKI` : les laisser privées.
+Si la limite de 20 posts PostWharf approche, prévenir le propriétaire : il est d'accord pour passer par YouTube Studio dans son Chrome. Envoi de vidéo par Chrome jamais testé.
+
 ## Règles
 - Depuis le 28/12, le propriétaire laisse Claude publier quand il le juge bon. Lui dire ce qui est programmé et quand.
 - 30 à 45 s, 1080x1920, 30 images/s. Il se passe quelque chose dès la première seconde.
@@ -19,12 +30,13 @@ Bolt (boulon optimiste) contre Brick (brique têtue). Histoires animées avec de
 - Aucun mot de passe, clé ou jeton dans ce dépôt : il est public.
 
 ## Fabrication (dossier `studio/`)
-1. Écrire `ep03.json` sur le modèle de `ep02.json` : `[id, texte, pause, {"who": "n|bolt|brick"}]`.
+Exemple à jour : `ep06.json` et `ep06.py`. Remplacer `ep07` par le numéro voulu.
+1. Écrire `ep07.json` sur le modèle de `ep06.json` : `[id, texte, pause, {"who": "n|bolt|brick"}]`.
 2. Générer chaque réplique avec VoiceStudio (`generate_speech`, moteur VoxCPM2, `trim_engine_silence: true`, `instruct` pour l'émotion). Ne pas utiliser OmniVoice : usage commercial interdit.
    - Narrator `a35f19ee`, Bolt `82fcb42e`, Brick `19e02eb5`
-3. Enregistrer en `voix/ep03_<id>.wav`. `vs_decode.py resultat.txt sortie.wav` décode un résultat en base64.
-4. `python assemble.py ep03` : piste voix et minutage des mots. Si l'alignement échoue pour Bolt (voix très aiguë), donner `"times"` à la main.
-5. Copier `ep02.py` en `ep03.py`, écrire de nouvelles scènes. `t` dessine une planche de contrôle, `r` fait le rendu.
+3. Enregistrer en `voix/ep07_<id>.wav`. `vs_decode.py resultat.txt sortie.wav` décode un résultat en base64.
+4. `python assemble.py ep07` : piste voix et minutage des mots. Si l'alignement échoue pour Bolt (voix très aiguë), donner `"times"` à la main.
+5. Copier `ep06.py` en `ep07.py`, écrire de nouvelles scènes. `t` dessine une planche de contrôle, `r` fait le rendu.
 6. Préparer aussi un fichier `.srt` exact : les sous-titres automatiques avaient compris « crap » pour « crack ».
 
 Outils : ffmpeg (avec rubberband) et `pip install cairocffi pillow numpy scipy soundfile pocketsphinx`. Sous Windows, cairocffi a besoin de la bibliothèque Cairo ; WSL est souvent plus simple.
