@@ -5,11 +5,12 @@ Bolt (boulon) contre Brick (brique têtue), et l'œuf. Duels animés avec de la 
 
 ## Où on en est (28 décembre 2026)
 - Publiées : `hv2IN_xy4M8` (la voiture), `jZAq_E0Eajc` (The Bridge 1), `twBWmOPIBYY` (The Bridge 2).
-- Programmées dans PostWharf (Paris) : 28/12 19 h The Bridge 3 (fin), 28/12 21 h 30 la maison et le séisme (`ep05`), 29/12 19 h Can a Brick Float (`ep06`), 30/12 19 h la boule dans la tour (`ep07`).
-- Après chaque sortie : playlist pour The Bridge 3, commentaire de vote, import du `.srt`.
-- Votes à suivre : `ep05` A inondation / B tornade ; `ep06` A boucher le trou / B jeter quelque chose ; `ep07` A creuser sous le côté haut / B tirer avec des câbles.
+- Publiées aussi le 28/12 : `mLCUyXn3_W8` (The Bridge 3), `nNztvdQnEPU` (la maison et le séisme).
+- Programmées dans PostWharf (Paris, 19 h) : 29/12 Can a Brick Float (`post_9c497eb2a8e3`), 30/12 la boule dans la tour (`post_f61bdf5be63d`), 31/12 1 Egg vs a Truck (`post_9857abd50f27`). Rien après.
+- Les deux premières ont été raccourcies (fichiers `-v2`) : fin sur le gag, plus de vote. NE PLUS poster de commentaire de vote.
+- Après chaque sortie : vérifier qu'elle est publique, importer le `.srt`, relever les chiffres.
 - **Nouveau format (28/12 au soir)** : un duel complet par vidéo, duel visible dès la première image, gagnant révélé à la fin, plus de vote A/B ni de suite. Le gagnant et le type de défi changent. Shorts seulement, 25 à 50 s.
-- `ep08` (« 1 Egg vs a Truck: Tug of War ») est rendue, EN ATTENTE DE L'ACCORD du propriétaire. Suivantes : la porte contre le géant, puis le pont de glace à la sciure.
+- `ep08` (« 1 Egg vs a Truck: Tug of War ») : accord donné le 28/12, programmée. Bannière et description changées aussi. Garder les mêmes voix. Suivantes : la porte contre le géant, puis le pont de glace à la sciure.
 - Stratégie, 30 idées et plan 90 jours : https://claude.ai/artifact/Ya2yuxgD6p7KowE9xdhkhZ
 - Vérifier la concurrence d'un sujet par l'API YouTube avant de le produire.
 
@@ -49,5 +50,5 @@ L'épisode 1 utilise Kokoro (`tts.py`), dont les modèles ne sont pas dans le d�
 ## Publication
 - MP4 dans `videos/`, push sur `main`, puis PostWharf : `upload_media` avec l'URL raw.githubusercontent.com, `validate_post`, `create_post` une seule fois avec une clé `bvb-AAAA-MM-JJ-...`, puis `get_status`. Forfait gratuit : 20 posts par mois.
 - `post_type` short, public, pas « made for kids », langue `en`.
-- Ensuite : ajouter à la playlist `PLS0APtw0Wo7I`, publier le commentaire de vote, importer le `.srt` dans YouTube Studio.
+- Ensuite : importer le `.srt` dans YouTube Studio.
 - Épingler un commentaire demande les fonctionnalités avancées de YouTube, pas encore activées.
