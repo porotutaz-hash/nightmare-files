@@ -1,0 +1,11 @@
+{"lead":0.05,"tail":0.8,"lines":[
+["hook","Brick wants to build the tallest tower in the world.",0.1,{"who":"n"}],
+["k1","Taller! Taller! It's perfect!",0.15,{"who":"brick"}],
+["wind","Until the wind shows up. It pushes the tower. The tower bends, then swings back. Again, and again.",0.12,{"who":"n"}],
+["k2","I'm gonna be sick!",0.12,{"who":"brick"}],
+["b1","Hang a giant ball inside!",0.12,{"who":"bolt","times":[0.0,0.2,0.36,0.6,0.96]}],
+["k3","A wrecking ball? In my tower?!",0.2,{"who":"brick"}],
+["lag","Watch. The tower swings one way. The heavy ball lags behind, and pulls it back. Every swing gets smaller.",0.3,{"who":"n"}],
+["real","Taipei one oh one has a real one. Six hundred sixty tons of steel, hanging near the top.",0.2,{"who":"n"}],
+["k4","See? Perfect. Uh, why are we leaning?",0.15,{"who":"brick"}],
+["vote","The ground is sinking! You decide. A, dig under the high side. Or B, pull it with cables. Comment A or B!",0.1,{"who":"n"}]]}
