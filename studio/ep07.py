@@ -65,7 +65,7 @@ def hills(c,dx=0,y=1330):
     for i in range(7):el(c,(i*330-dx)%2310-500,y+30,270,180+50*(i%2));fs(c,h('8ed67f' if i%2 else '7dcb72'),0)
 F=lambda i,n:W_(i,n)-.05
 GOLD='f0b429'
-CUT=[('rise',0),('stack',S('k1')-.06),('wind',S('wind')-.08),('sick',S('k2')-.06),('idea',S('b1')-.07),('shock',S('k3')-.07),('lag',S('lag')-.1),('real',S('real')-.15),('relax',S('k4')-.1),('vote',S('vote')-.1)]
+CUT=[('cold',0),('rise',S('want')-.08),('stack',S('k1')-.06),('wind',S('wind')-.08),('sick',S('k2')-.06),('idea',S('b1')-.07),('shock',S('k3')-.07),('lag',S('lag')-.1),('real',S('real')-.15),('relax',S('k4')-.1)]
 C0=dict(CUT);DRP=S('lag')+.35;SMALL=F('lag',15);LEAN=F('k4',2)
 # ---- two-body simulation: tower top x + hanging ball y, ball released at DRP ----
 WN=4.6
@@ -126,8 +126,15 @@ def city(c,dx=0,y=1330,col=('a9c9dd','8fb6cf')):
 def sinkbase(c,x,y,w,t):pass
 def draw(c,t):
     j=max(i for i,(a,b) in enumerate(CUT) if b<=t);n,a=CUT[j];b=CUT[j+1][1] if j+1<len(CUT) else E.T;u=t-a;p=u/(b-a);tk=talk(t);bl=(t%2.6)<.1
-    if n=='rise':
-        k=out(u/2.3);nf=3+int(k*17);z=lerp(1.25,.86,k);fr=(3+k*17)%1
+    if n=='cold':
+        q=.16*math.sin((t+.35)*4.6);sky(c,t,('6f8fb8','cfdcea'));city(c,0,1330,('9db4c9','86a0b8'))
+        c.rectangle(-20,1330,1200,700);fs(c,h('5fbf5a'),0);line(c,[(-20,1330),(1100,1330)],INK,11);c.rectangle(-20,1420,1200,700);fs(c,h('9a6a45'),0)
+        bd=235*math.sin((t+.35)*4.6);X,Y,r=tower(c,540,1332,300,62,11,bd,t,egg_f=7,eggst='scared')
+        with at(c,X,Y,1,1,r):brick(c,0,0,1.15,'sad',('o',.8),((-170,-190+20*math.sin(t*19)),(170,-190-20*math.sin(t*19))),(cl(-bd/150,-1,1),.5),t)
+        gust(c,t,.9,2300);leaf(c,t)
+        pop(c,'HELP!',850,1120,190,t,0,YEL,r=-.08,hold=1.6)
+    elif n=='rise':
+        k=out(u/1.5);nf=3+int(k*17);z=lerp(1.25,.86,k);fr=(3+k*17)%1
         c.save();c.translate(540,1330);c.scale(z,z);c.translate(-540,-1330);sky(c,t);city(c);c.rectangle(-500,1330,2200,900);fs(c,h('5fbf5a'),0);line(c,[(-500,1330),(1700,1330)],INK,11)
         c.rectangle(-500,1420,2200,900);fs(c,h('9a6a45'),0)
         sh=5*math.sin(t*50)
@@ -135,8 +142,8 @@ def draw(c,t):
         brick(c,X,Y-14-30*abs(math.sin(t*13)),.72,'up','laugh',((-150,-210),(150,-210)),(0,.4),t)
         for q in(-1,1):puff(c,540+q*(170+30*math.sin(t*15)),1325,70,.85,h('e4cfb2'))
         c.restore()
-        m=int(lerp(30,900,k));pop(c,f'{m} M',850,1130,110,t,0,(1,1,1),r=.05)
-        pop(c,'TALLEST EVER',540,170,150,t,F('hook',6),YEL,r=-.03)
+        m=int(lerp(30,900,k));pop(c,f'{m} M',850,1130,110,t,a,(1,1,1),r=.05)
+        pop(c,'TALLEST EVER',540,170,150,t,F('want',4),YEL,r=-.03)
     elif n=='stack':
         cy=(t*620)%1500;sky(c,t,('3f9fe0','bfe8ff'),False)
         for i in range(6):puff(c,(i*330)%1200-40,((i*410+t*760)%2300)-200,130+30*(i%2),.92)
@@ -268,13 +275,13 @@ def sound():
         if n%8==4:put(t,s.f(s.n(.14),[1200,7000])*np.exp(-s.q(.14)*30),.4)
         z=s.q(.18);put(t,np.sin(2*P*220*2**((r+sc[(n*3)%8])/12)*z)*np.exp(-z*17),.32)
         z=s.q(.05);put(t,s.f(s.n(.05),[6000,13000])*np.exp(-z*90),.18 if n%2 else .08);t+=st;n+=1
-    g=np.ones(s.N);g[int(LEAN*SR):int(C0['vote']*SR)]=.12;s.mus=beat*.17*g
+    g=np.ones(s.N);g[int(LEAN*SR):]=.12;s.mus=beat*.17*g
     def snd(n,t,g=1,d=None,f0=0):
         x=load(n)[int(f0*SR):];x=x[:int(d*SR)] if d else x;k=min(len(x),2400);x=x.copy();x[-k:]*=np.linspace(1,0,k);s.add(t,x,g)
     def rumble(t,d,g):q=s.q(d);s.add(t,(s.f(s.n(d),[30,140])*2.2+s.f(s.n(d),[200,700])*.3)*np.minimum(1,q*8)*np.minimum(1,(d-q)*5),g)
-    rumble(0,2.4,.7);s.boom(0,.9)
-    for i in range(17):s.popp(.1+2.2*(i/17)**1.5,.4,320+32*i)
-    s.ding(F('hook',6),.7);s.popp(S('k1'),.8);s.popp(F('k1',1),.9,700);s.ding(F('k1',3),.8)
+    snd('vent',0,1.1,2.9);snd('bois',.1,.8,2.4,.4);s.boom(0,.8);R0=C0['rise'];rumble(R0,1.7,.7);s.boom(R0,.8)
+    for i in range(17):s.popp(R0+.1+1.5*(i/17)**1.5,.4,320+32*i)
+    s.ding(F('want',4),.7);s.popp(S('k1'),.8);s.popp(F('k1',1),.9,700);s.ding(F('k1',3),.8)
     w0=F('wind',2);snd('vent',w0-.1,1.1,3.2);snd('vent',w0+2.6,1.0,3.4);snd('vent',C0['lag'],.55,3)
     for q in(F('wind',11),F('wind',13),F('wind',15),F('wind',17)):snd('bois',q,.55,1.3,.6);s.whoosh(q-.1,.6,.7)
     snd('bois',S('k2')+.2,.5,1.8,.6);s.whoosh(F('b1',2),.45,.8);s.clang(F('b1',3),.6,.6);s.boom(F('b1',3),.9)
@@ -285,9 +292,6 @@ def sound():
     for i in range(10):s.popp(nb+i*.06,.4,480+60*i)
     s.boom(nb+.6,1);s.clang(nb+.6,.5,.5)
     s.ding(F('k4',1),.7);snd('bois',LEAN+.1,.7,2.0,.5);rumble(LEAN,1.7,.6);s.clang(LEAN+1.3,.2,2.4)
-    rumble(C0['vote'],E.T-C0['vote']-.05,.4);s.boom(C0['vote'],1);s.ding(F('vote',4),.6);s.popp(F('vote',6),.8);s.popp(F('vote',13),.8,700)
-    for i in range(4):s.crunch(F('vote',7)+i*.36,.12,.6)
-    s.clang(F('vote',14),.4,1.6);s.ding(F('vote',18),.7)
     v=np.pad(V,(0,max(0,s.N-len(V))))[:s.N];e=np.convolve(np.abs(v[::480]),np.ones(14)/14,'same');du=1-.6*np.clip(np.repeat(e,480)[:s.N]*9,0,1);du=np.pad(du,(0,s.N-len(du)),mode='edge')
     x=np.tanh((v*1.15+s.x*.42*(.5+.5*du)+s.mus*du)*1.1);sf.write('ep07_mix.wav',np.stack([x,x],1)/np.abs(x).max()*.9,SR)
 if __name__=='__main__':

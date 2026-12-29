@@ -1,0 +1,12 @@
+{"lead":0.05,"tail":0.35,"lines":[
+["hook","Brick can't open this door. And the only thing stopping him is an egg.",0.1,{"who":"n"}],
+["k1","Let me in! I can smell cake!",0.15,{"who":"brick"}],
+["n1","Brick is ten times stronger. But he's pushing right next to the hinges.",0.15,{"who":"n"}],
+["n2","Out at the edge, the egg's push counts fifteen times more.",0.2,{"who":"n","times":[0,0.25,0.35,0.5,1.0,1.1,1.4,1.75,2.1,2.6,2.95]}],
+["k2","Fine! Then I'm taking a run-up!",0.95,{"who":"brick"}],
+["n3","Still the wrong side.",0.15,{"who":"n"}],
+["b1","Brick! Push the other side!",0.15,{"who":"bolt"}],
+["n4","Same door. Same Brick. New spot. And now, the egg is in trouble.",0.35,{"who":"n"}],
+["k3","Ha! I win! Where's my cake?",0.45,{"who":"brick"}],
+["n5","It was a surprise party. For him.",0.35,{"who":"n"}],
+["k4","Oh. Can I go back out?",0.1,{"who":"brick"}]]}

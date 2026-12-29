@@ -130,13 +130,11 @@ def ship(c,x,y,s,t):
 def draw(c,t):
     j=max(i for i,(a,b) in enumerate(CUT) if b<=t);n,a=CUT[j];b=CUT[j+1][1] if j+1<len(CUT) else E.T;u=t-a;p=u/(b-a);tk=talk(t);bl=(t%2.6)<.1
     if n=='hook':
-        z=lerp(1.16,1,ease(u/1.2));c.save();c.translate(540,1200);c.scale(z,z);c.translate(-540,-1200);field(c,t)
-        q=7*math.sin(t*22);pole(c,330,1334,520,66,0);yy=1236
-        rope(c,[(150+q*.4,yy+22),(640+q,1130)]);
-        shadow(c,130,60);shadow(c,790,190);egg2(c,120+q*.4,1334,.62,'ok',t,(.8,-.3),(178+q*.4,yy+18))
-        brick(c,800+q,1334,1.75,'mad','smirk',((-150,-10),(-95,20)),(-.8,.5),t,tilt=.07,leg=-.3);c.restore()
-        pop(c,'EGG',160,900,150,t,F('hook',1),YEL,r=-.08);pop(c,'BRICK',780,560,170,t,F('hook',6),h('ff8a72'),r=.05)
-        pop(c,'TUG OF WAR',540,240,190,t,-.2,(1,1,1),r=-.03)
+        c.save();c.translate(5*math.sin(t*60),3*math.cos(t*53));field(c,t);yy=1090;pole(c,400,1334,560,90,3,1334-yy,1)
+        rope(c,[(443,yy-28),(545,1240)],26);rope(c,[(360,yy+30),(235,yy+88)],17)
+        egg2(c,150,1334,1.25,'ok',t,(.9,-.3),(240,yy+86));truck(c,775,1334,.78,t*34,t,('mad',('o',.8),(-.7,.2)),shake=1.8);dust(c,650,1330,t,1.2,7);dust(c,1000,1330,t+.3,1,5);c.restore()
+        text(c,'EGG',185,900,150,YEL,24);text(c,'VS',480,520,120,(1,1,1),22);text(c,'TRUCK',800,900,150,h('ff8a72'),24)
+        pop(c,'TUG OF WAR',540,250,190,t,-.2,(1,1,1),r=-.03)
     elif n=='brag':
         rays(c,540,1000,('ff9d6c','ff8a52'),t*1.5);c.rectangle(-20,1330,1200,700);fs(c,h('5fbf5a'),0);line(c,[(-20,1330),(1100,1330)],INK,11)
         s_=abs(math.sin(t*9));brick(c,650,1334,2.15,'up' if t<F('brag',1) else 'mad',('laugh' if t<F('brag',1) else ('smirk',tk)),((-150,-60),(150,-190-20*s_)) if t<F('brag',1) else ((-150,-150-20*s_),(150,-60)),(-.8,.7),t,bl,sq=1-.04*s_)
@@ -313,7 +311,7 @@ def sound():
     s.mus=beat*.17*g
     def snd(n,t,g=1,d=None,f0=0):
         x=load(n)[int(f0*SR):];x=x[:int(d*SR)] if d else x;k=min(len(x),2400);x=x.copy();x[-k:]*=np.linspace(1,0,k);s.add(t,x,g)
-    snd('corde',0,.5,1.8);s.popp(F('hook',1),.8,700);s.boom(F('hook',6),.7);s.ding(F('hook',8),.6)
+    s.motor(0,C0['brag'],.8,130,230);snd('corde',0,.6,1.8);s.boom(0,.9);s.ding(F('hook',9),.5)
     s.popp(F('brag',3),.7,700)
     for i in range(4):s.popp(F('brag',6)+i*.07,.5,560+80*i)
     s.whoosh(YANK,.6,1.2);s.popp(YANK,.9,300);s.splat(C0['r1'],1.1);s.ding(C0['r1']+.12,.5)
