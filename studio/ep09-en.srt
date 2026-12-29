@@ -67,5 +67,5 @@ It was a surprise party.
 For him.
 
 18
-00:00:29,694 --> 00:00:31,684
+00:00:31,644 --> 00:00:33,634
 Oh. Can I go back out?

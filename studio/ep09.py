@@ -73,7 +73,7 @@ def egg2(c,x,y,s,st,t,look,hand,r=0,feet=True,run=0):
 def dust(c,x,y,t,k=1,n=5):
     for i in range(n):
         q=(t*1.7+i/n)%1;puff(c,x-q*230*k,y-20-q*70-12*(i%2),24+58*q,.85*(1-q),h('e4cfa8'))
-CUT=[('hook',0),('smell',S('k1')-.06),('hinge',S('n1')-.08),('edge',S('n2')-.1),('runup',S('k2')-.08),('bonk',N('k2')+.06),('floor',S('n3')-.02),('tip',S('b1')-.07),('trouble',S('n4')-.1),('inside',S('k3')-.1),('party',S('n5')-.1),('oops',S('k4')-.12)]
+CUT=[('hook',0),('smell',S('k1')-.06),('hinge',S('n1')-.08),('edge',S('n2')-.1),('runup',S('k2')-.08),('bonk',N('k2')+.06),('floor',S('n3')-.02),('tip',S('b1')-.07),('trouble',S('n4')-.1),('inside',S('k3')-.1),('party',S('n5')-.1),('gift',N('n5')+.12),('oops',S('k4')-.12)]
 C0=dict(CUT);HIT=C0['bonk']+.42;PUSH=F('n4',4);OPEN=F('n4',7)
 HX,DY,DW=250,900,560
 def cake(c,x,y,s,t):
@@ -123,11 +123,12 @@ def draw(c,t):
         for yy in(300,1130):rr(c,300,yy,64,120,8);fs(c,h('394458'),10)
         c.rectangle(-20,1360,1200,700);fs(c,h('cfd3da'),0);line(c,[(-20,1360),(1100,1360)],INK,11)
         q=abs(math.sin(t*13));brick(c,470,1366,1.75,'mad',('o',max(.2,tk)),((-150,-150-60*q),(160,-150-60*(1-q))),(.5,-.6),t,bl,tilt=.03*math.sin(t*26))
+        with at(c,560,330,1,1,.03*math.sin(t*26)-.05):rr(c,-205,-62,410,124,14);fs(c,h('fff1d6'),12);text(c,'NOT YET, BRICK!',0,24,68,h('d9503a'),0)
         k=back((t-F('k1',3))/.25)
         if k>0:
-            for i,(x,y,r_) in enumerate(((640,880,16),(700,800,24))):el(c,x,y,r_*k,r_*k);fs(c,(1,1,1),8)
-            el(c,800,560,215*k,170*k);fs(c,(1,1,1),12);cake(c,800,630,1.0*k,t)
-        pop(c,'BAM! BAM!',350,330,125,t,a+.05,YEL,r=-.12,hold=.9)
+            for i,(x,y,r_) in enumerate(((640,920,16),(700,850,24))):el(c,x,y,r_*k,r_*k);fs(c,(1,1,1),8)
+            el(c,800,640,215*k,170*k);fs(c,(1,1,1),12);cake(c,800,710,1.0*k,t)
+        pop(c,'BAM! BAM!',250,560,105,t,a+.05,YEL,r=-.12,hold=.9)
     elif n=='hinge':
         z=lerp(1,1.35,ease((t-F('n1',5))/1.2));c.save();cam(c,z,lerp(540,430,ease((t-F('n1',5))/1.2)),lerp(960,960,p));plan(c,t,.012,1);cake(c,905,500,.8,t);eggpush(c,t);brickpush(c,t,360)
         if t>F('n1',11):
@@ -181,6 +182,21 @@ def draw(c,t):
         eggpush(c,t,an,'scared' if an>.05 or t>PUSH else 'ok')
         brickpush(c,t,min(x,dx),feet=DY+392*1.12-14-(DY-dy)*.85*(1 if t>PUSH else 0),mood='mad' if t<PUSH else 'up',mo=('o',.5) if t<PUSH else 'laugh')
         pop(c,'SAME DOOR',540,190,170,t,S('n4'),(1,1,1),r=-.03,hold=F('n4',2)-S('n4'));pop(c,'SAME BRICK',540,190,170,t,F('n4',2),(1,1,1),r=.03,hold=PUSH-F('n4',2));pop(c,'NEW SPOT!',540,190,190,t,PUSH,YEL,r=-.04,hold=OPEN-PUSH)
+    elif n=='gift':
+        rays(c,540,1050,('7ee0d2','66d3c4'),t*1.6);c.rectangle(-20,1430,1200,700);fs(c,h('b57a48'),0);line(c,[(-20,1430),(1100,1430)],INK,11)
+        k=back(u/.3);rr(c,190,1230,700,200,16);fs(c,h('ff5a45'),14);rr(c,500,1230,80,200,4);fs(c,YEL,11)
+        with at(c,540,1230-330*k,1):
+            # toy ice bridge with a toy truck on it, coming out of the box
+            poly(c,[(-390,60),(-300,-10),(300,-10),(390,60),(300,60),(215,140),(-215,140),(-300,60)]);fs(c,h('bfe9ff'),13);line(c,[(-250,14),(-120,14)],(1,1,1),9);line(c,[(60,14),(200,14)],(1,1,1),9)
+            line(c,[(-20,-8),(4,30),(-14,60),(12,100)],INK,8)
+            rr(c,-120,-130,190,90,12);fs(c,h('2f86d6'),11);rr(c,70,-105,90,65,12);fs(c,h('5aa6e8'),11)
+            for q in(-75,105):wheel(c,q+6*math.sin(t*20),-34,30,t*6)
+        bolt(c,150,1440,1.0,'up','laugh',((-110,-170),(120,-170)),(.6,-.5),t);hat(c,150,1062,.9,'ff5a45')
+        egg2(c,945,1440,1.1,'ok',t,(-.7,-.6),None);hat(c,945,1240,.85,'6aa8ff')
+        text(c,'NEXT',540,270,150,(1,1,1),24);text(c,'ICE BRIDGE VS TRUCK',540,440,118,YEL,26)
+        kk=back((u-.4)/.25)
+        if kk>0:
+            with at(c,540,570,max(.01,kk)*(1+.03*math.sin(t*9))):rr(c,-360,-52,720,104,52);fs(c,h('e2392f'),12);text(c,'SUBSCRIBE TO SEE WHO WINS',0,22,60,(1,1,1),0)
     elif n in('inside','party','oops'):
         lit=n!='inside';c.rectangle(0,0,W,H);fs(c,h('f6d7a0') if lit else h('2a2f4a'),0)
         for i in range(8):line(c,[(i*160,0),(i*160,1330)],h('efc985') if lit else h('333958'),9)
@@ -236,6 +252,7 @@ def sound():
     s.boom(C0['party'],.6);s.ding(C0['party'],1);s.crunch(C0['party'],.5,.5)
     for i,f in enumerate((392,392,440,392,523,494)):   # original little fanfare
         q=s.q(.22);s.add(C0['party']+.1+i*.13,(np.sign(np.sin(2*P*f*(1+.5*(i%2))*q)))*.12*np.exp(-q*9),1)
+    gf=C0['gift'];s.popp(gf+.05,.9,500);s.ding(gf+.12,.8);s.whoosh(gf,.4,.7);s.popp(gf+.45,.6,700)
     s.popp(C0['oops']+.1,.5,300);s.popp(C0['oops']+.24,.5,300);s.popp(C0['oops']+.38,.5,300);snd('bois',F('k4',4),.4,1,.5)
     v=np.pad(V,(0,max(0,s.N-len(V))))[:s.N];e=np.convolve(np.abs(v[::480]),np.ones(14)/14,'same');du=1-.6*np.clip(np.repeat(e,480)[:s.N]*9,0,1);du=np.pad(du,(0,s.N-len(du)),mode='edge')
     x=np.tanh((v*1.15+s.x*.42*(.5+.5*du)+s.mus*du)*1.1);sf.write('ep09_mix.wav',np.stack([x,x],1)/np.abs(x).max()*.9,SR)

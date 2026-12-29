@@ -61,7 +61,7 @@ def soil(c,y,dx=0,lay=True,grass='5fbf5a'):
 def hills(c,dx=0,y=1330):
     for i in range(7):el(c,(i*330-dx)%2310-500,y+30,270,180+50*(i%2));fs(c,h('8ed67f' if i%2 else '7dcb72'),0)
 F=lambda i,n:W_(i,n)-.05
-CUT=[('hook',0),('brag',S('brag')-.08),('pull',N('brag')+.05),('r1',S('r1')+.35),('idea',S('idea')-.07),('loop1',S('loop1')-.08),('hold',F('loop1',8)),('truck',S('truck')-.12),('loop3',S('loop3')-.12),('why',S('why')-.12),('ships',S('ships')-.15),('pole',S('pole')-.15),('won',S('won')-.35)]
+CUT=[('hook',0),('brag',S('brag')-.08),('pull',N('brag')+.05),('r1',S('r1')+.35),('idea',S('idea')-.07),('loop1',S('loop1')-.08),('hold',F('loop1',8)),('truck',S('truck')-.12),('loop3',S('loop3')-.12),('why',S('why')-.12),('ships',S('ships')-.15),('pole',S('pole')-.15),('won',S('won')-.35),('next',N('won')+.3)]
 C0=dict(CUT);SNAP=F('pole',7);YANK=C0['pull']+.12
 TAN='d9a866'
 def rope(c,p,lw=22):
@@ -100,6 +100,11 @@ def pole(c,x,y,hh,w,loops=0,yr=0,sq=0,r=0,k=1,sp=None):
             line(c,p,INK,lw+13);line(c,p,h(TAN),lw)
             for q in range(1,8):
                 a=p[q];line(c,[(a[0]-4,a[1]-lw*.34),(a[0]+4,a[1]+lw*.34)],h('9c7238'),5)
+def cracks(c,x,k):
+    """ground opening around the foot of the post: a clue, bigger every time we see it"""
+    el(c,x,1340,50+60*k,10+12*k);fs(c,h('7f5439'),8)
+    for i in range(6):
+        d=(i-2.5)*(26+30*k);line(c,[(x+d*.6,1342),(x+d*1.1,1356+10*k),(x+d*1.5,1352+34*k)],INK,8)
 def dust(c,x,y,t,k=1,n=5):
     for i in range(n):
         q=(t*1.7+i/n)%1;puff(c,x-q*230*k,y-20-q*70-12*(i%2),24+58*q,.85*(1-q),h('e4cfa8'))
@@ -130,10 +135,10 @@ def ship(c,x,y,s,t):
 def draw(c,t):
     j=max(i for i,(a,b) in enumerate(CUT) if b<=t);n,a=CUT[j];b=CUT[j+1][1] if j+1<len(CUT) else E.T;u=t-a;p=u/(b-a);tk=talk(t);bl=(t%2.6)<.1
     if n=='hook':
-        c.save();c.translate(5*math.sin(t*60),3*math.cos(t*53));field(c,t);yy=1090;pole(c,400,1334,560,90,3,1334-yy,1)
+        c.save();c.translate(5*math.sin(t*60),3*math.cos(t*53));field(c,t);yy=1090;pole(c,400,1334,560,90,3,1334-yy,1);cracks(c,400,.35)
         rope(c,[(443,yy-28),(545,1240)],26);rope(c,[(360,yy+30),(235,yy+88)],17)
         egg2(c,150,1334,1.25,'ok',t,(.9,-.3),(240,yy+86));truck(c,775,1334,.78,t*34,t,('mad',('o',.8),(-.7,.2)),shake=1.8);dust(c,650,1330,t,1.2,7);dust(c,1000,1330,t+.3,1,5);c.restore()
-        text(c,'EGG',185,900,150,YEL,24);text(c,'VS',480,520,120,(1,1,1),22);text(c,'TRUCK',800,900,150,h('ff8a72'),24)
+        text(c,'EGG',185,900,150,YEL,24);text(c,'VS',500,520,120,(1,1,1),22);text(c,'TRUCK',800,900,150,h('ff8a72'),24)
         pop(c,'TUG OF WAR',540,250,190,t,-.2,(1,1,1),r=-.03)
     elif n=='brag':
         rays(c,540,1000,('ff9d6c','ff8a52'),t*1.5);c.rectangle(-20,1330,1200,700);fs(c,h('5fbf5a'),0);line(c,[(-20,1330),(1100,1330)],INK,11)
@@ -190,7 +195,7 @@ def draw(c,t):
         c.restore()
         pop(c,'ONE LOOP',540,300,200,t,S('loop1')+.05,(1,1,1),r=-.03,hold=F('loop1',4)-S('loop1')-.05);pop(c,'SQUEEZE!',540,300,220,t,F('loop1',4),h('ff6a52'),r=.03)
     elif n=='hold':
-        field(c,t);q=9*math.sin(t*24);yy=1080;pole(c,420,1334,560,92,1,254,.5+.5*math.sin(t*20))
+        field(c,t);q=9*math.sin(t*24);yy=1080;pole(c,420,1334,560,92,1,254,.5+.5*math.sin(t*20));cracks(c,420,.25)
         rope(c,[(462,yy-10),(690+q,yy+4)],26);rope(c,[(376,yy+12),(200,yy+118)],20)
         egg2(c,150,1334,.95,'ok',t,(.8,-.2),(214,yy+112),r=-.06)
         brick(c,840+q,1334,1.6,'mad','o' if t<F('loop1',14) else 'sad',((-150,-30),(-90,10)),(-.9,.1),t,tilt=.24,leg=.4);dust(c,870,1330,t,-1)
@@ -230,7 +235,7 @@ def draw(c,t):
             else:cnt(c,'x285',540,410,420,(t-t3)/.2,h('ff6a52'))
             t>t1 and text(c,'GRIP',540,745,100,(1,1,1),20)
     elif n=='why':
-        c.save();jx=5*math.sin(t*60);c.translate(jx,3*math.cos(t*53));field(c,t);yy=1130;pole(c,300,1334,520,84,3,1334-yy,1)
+        c.save();jx=5*math.sin(t*60);c.translate(jx,3*math.cos(t*53));field(c,t);yy=1130;pole(c,300,1334,520,84,3,1334-yy,1);cracks(c,300,.75)
         rope(c,[(340,yy-28),(545,1215)],24);rope(c,[(262,yy+30),(140,yy+70)],14)
         egg2(c,105,1334,.72,'ok',t,(.9,-.3),(146,yy+68));truck(c,810,1334,.92,t*34,t,('mad',('sad',max(.35,tk)),(-.6,.3)),shake=1.6);dust(c,620,1330,t,1.3,7);dust(c,1020,1330,t+.3,1,5);c.restore()
         pop(c,'NOT MOVING?!',540,430,165,t,F('why',3),h('ff6a52'),r=-.05)
@@ -295,6 +300,16 @@ def draw(c,t):
         if t>F('won',3) and t<F('won',4)+.2:pop(c,'...',215,960,170,t,F('won',3)+.28,(1,1,1),r=0)
         confetti(c,t,a+.2,34)
         pop(c,'EGG WINS',540,330,200,t,a+.12,YEL,r=-.03)
+    elif n=='next':
+        rays(c,540,1000,('37c9ba','1fb5a8'),t*1.5);c.rectangle(-20,1330,1200,700);fs(c,h('b57a48'),0);line(c,[(-20,1330),(1100,1330)],INK,11)
+        k=back(u/.22);j=5*math.sin(t*44);rr(c,455+j*.5,1334-640*k,70,640*k,8);fs(c,h('a8663a'),13);el(c,440+j*.5,1040,18,18);fs(c,YEL,8);el(c,540+j*.5,1040,18,18);fs(c,YEL,8)
+        egg2(c,300,1334,1.35,'ok',t,(.8,-.2),None);
+        for q in(0,1):limb(c,[(360,1230-q*22),(448+j*.5,1190-q*60)],CREAM,15);el(c,448+j*.5,1190-q*60,18,18);fs(c,CREAM,7)
+        brick(c,770+j,1334,1.45,'mad',('o',.6),((-160,-20),(-155,60)),(-.8,.2),t,tilt=-.1,leg=-.3)
+        text(c,'NEXT',540,270,150,(1,1,1),24);text(c,'BRICK VS A DOOR',540,440,135,YEL,26)
+        kk=back((u-.35)/.25)
+        if kk>0:
+            with at(c,540,570,max(.01,kk)*(1+.03*math.sin(t*9))):rr(c,-360,-52,720,104,52);fs(c,h('e2392f'),12);text(c,'SUBSCRIBE TO SEE WHO WINS',0,22,60,(1,1,1),0)
 def sound():
     s=Snd(E.T,18);beat=np.zeros(s.N);t=0;n=0;st=60/132/2
     def put(t,a,g):
@@ -307,11 +322,11 @@ def sound():
         z=s.q(.18);put(t,np.sin(2*P*220*2**((r+sc[(n*5)%8])/12)*z)*np.exp(-z*17),.32)
         z=s.q(.05);put(t,s.f(s.n(.05),[6000,13000])*np.exp(-z*90),.18 if n%2 else .08);t+=st;n+=1
     g=np.ones(s.N)
-    for x,y in((C0['r1'],C0['idea']),(F('pole',5),SNAP),(C0['won'],F('won',4))):g[int(x*SR):int(y*SR)]=.12
+    for x,y in((C0['r1'],C0['idea']),(F('pole',5),SNAP),(C0['won'],C0['next'])):g[int(x*SR):int(y*SR)]=.12
     s.mus=beat*.17*g
     def snd(n,t,g=1,d=None,f0=0):
         x=load(n)[int(f0*SR):];x=x[:int(d*SR)] if d else x;k=min(len(x),2400);x=x.copy();x[-k:]*=np.linspace(1,0,k);s.add(t,x,g)
-    s.motor(0,C0['brag'],.8,130,230);snd('corde',0,.6,1.8);s.boom(0,.9);s.ding(F('hook',9),.5)
+    s.motor(0,C0['brag'],.8,130,230);snd('corde',0,.6,1.8);s.boom(0,.9);s.ding(F('hook',4),.5)
     s.popp(F('brag',3),.7,700)
     for i in range(4):s.popp(F('brag',6)+i*.07,.5,560+80*i)
     s.whoosh(YANK,.6,1.2);s.popp(YANK,.9,300);s.splat(C0['r1'],1.1);s.ding(C0['r1']+.12,.5)
@@ -328,6 +343,7 @@ def sound():
     s.motor(C0['pole'],SNAP-C0['pole'],.8,140,240);snd('bois',F('pole',5)-.1,1,1.2,.4);s.crunch(F('pole',5),.6,.8)
     s.boom(SNAP,1.1);s.crunch(SNAP,.35,1);s.motor(SNAP,C0['won']-SNAP,.9,240,340);s.whoosh(SNAP+.05,.9,1)
     s.boom(C0['won'],1);s.crunch(C0['won'],.6,.7);s.ding(a:=C0['won']+.15,.8);s.popp(F('won',3)+.28,.6,300);s.popp(F('won',3)+.42,.6,300);s.popp(F('won',4),.6,300)
+    nx=C0['next'];s.boom(nx+.05,1);s.crunch(nx+.05,.15,.5);s.ding(nx+.4,.8);snd('bois',nx+.2,.5,1.5,.5)
     v=np.pad(V,(0,max(0,s.N-len(V))))[:s.N];e=np.convolve(np.abs(v[::480]),np.ones(14)/14,'same');du=1-.6*np.clip(np.repeat(e,480)[:s.N]*9,0,1);du=np.pad(du,(0,s.N-len(du)),mode='edge')
     x=np.tanh((v*1.15+s.x*.42*(.5+.5*du)+s.mus*du)*1.1);sf.write('ep08_mix.wav',np.stack([x,x],1)/np.abs(x).max()*.9,SR)
 if __name__=='__main__':

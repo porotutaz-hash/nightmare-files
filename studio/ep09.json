@@ -8,5 +8,5 @@
 ["b1","Brick! Push the other side!",0.15,{"who":"bolt"}],
 ["n4","Same door. Same Brick. New spot. And now, the egg is in trouble.",0.35,{"who":"n"}],
 ["k3","Ha! I win! Where's my cake?",0.45,{"who":"brick"}],
-["n5","It was a surprise party. For him.",0.35,{"who":"n"}],
+["n5","It was a surprise party. For him.",2.3,{"who":"n"}],
 ["k4","Oh. Can I go back out?",0.1,{"who":"brick"}]]}
