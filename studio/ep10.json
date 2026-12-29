@@ -1,0 +1,10 @@
+{"lead":0.05,"tail":0.55,"lines":[
+["hook","Two ice bridges. One truck. And one of them is full of sawdust.",0.12,{"who":"n"}],
+["k1","You put garbage in your ice?!",0.1,{"who":"brick"}],
+["b1","It's sawdust! Just watch!",0.15,{"who":"bolt"}],
+["n1","Brick goes first. Pure ice. But in pure ice, one little crack runs all the way through.",0.1,{"who":"n"}],
+["k2","Not my truck!",0.6,{"who":"brick"}],
+["n2","Now the ugly one. Same truck. Here, a crack hits the wood, and stops.",0.5,{"who":"n"}],
+["n3","In World War Two, Britain planned a giant ship made of this stuff.",0.2,{"who":"n"}],
+["k3","Fine! I put garbage in mine too!",0.25,{"who":"brick"}],
+["n4","Brick. That's actual garbage.",0.1,{"who":"n"}]]}
