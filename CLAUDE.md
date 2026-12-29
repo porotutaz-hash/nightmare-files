@@ -10,7 +10,7 @@ Bolt (boulon) contre Brick (brique têtue), et l'œuf. Duels animés avec de la 
 - Programmées dans PostWharf (Paris, 19 h) : 30/12 la boule dans la tour (`post_f61bdf5be63d`), 31/12 1 Egg vs a Truck (`post_9857abd50f27`), 01/01 la porte (`post_ac9f780b5048`, accord donné le 29/12).
 - Le 29/12, débuts refaits (`ball-in-the-tower-v3`, `egg-vs-truck-v3`) : la scène la plus forte et une phrase affirmative dès la première image, car 44 % des gens balayaient au début. Plus de question en ouverture.
 - **Psychologie (29/12)** : rôle dans `.claude/agents/etudiant-psychologie.md`. `ep08` et `ep09` ont un indice posé tôt et résolu à la fin, puis 2 s d'annonce du prochain épisode avec « Subscribe to see who wins ». L'annonce promet : ep08 -> la porte, ep09 -> pont de glace contre camion. NE PAS changer cet ordre. `ep07` n'a pas d'annonce : elle sert de comparaison. Bilan sur 6 vidéos en alternant avec et sans annonce.
-- `ep10` (pont de glace : pur ou sciure, sans annonce à la fin, pour comparer) est rendue, EN ATTENTE D'ACCORD pour le 02/01. Elle est promise par `ep09`.
+- `ep10` (pont de glace : pur ou sciure, sans annonce à la fin, pour comparer) est acceptée et programmée le 02/01 à 19 h. Elle est promise par `ep09`. Rien après.
 - Le 29/12, le propriétaire laisse l'équipe analyser et modifier la programmation des vidéos déjà acceptées sans demander. Une nouvelle vidéo lui est montrée avant.
 - NE PLUS poster de commentaire de vote.
 - Après chaque sortie : vérifier qu'elle est publique, importer le `.srt`, relever les chiffres.
