@@ -1,91 +1,75 @@
 1
-00:00:00,050 --> 00:00:01,030
-Brick wants to build the
+00:00:00,050 --> 00:00:01,450
+This tower won't stop swinging.
 
 2
-00:00:01,030 --> 00:00:02,498
-tallest tower in the world.
+00:00:01,450 --> 00:00:02,571
+And Brick is on top.
 
 3
-00:00:02,598 --> 00:00:03,288
-Taller!
+00:00:02,641 --> 00:00:05,068
+He just wanted the tallest tower in the world.
 
 4
-00:00:03,288 --> 00:00:04,068
-Taller!
+00:00:05,088 --> 00:00:07,394
+Taller! Taller! It's perfect!
 
 5
-00:00:04,068 --> 00:00:04,823
-It's perfect!
-
-6
-00:00:04,973 --> 00:00:06,213
+00:00:07,464 --> 00:00:08,704
 Until the wind shows up.
 
-7
-00:00:06,213 --> 00:00:07,323
+6
+00:00:08,704 --> 00:00:09,814
 It pushes the tower.
 
-8
-00:00:07,323 --> 00:00:09,073
+7
+00:00:09,814 --> 00:00:11,564
 The tower bends, then swings back.
 
-9
-00:00:09,073 --> 00:00:10,233
+8
+00:00:11,564 --> 00:00:12,803
 Again, and again.
 
-10
-00:00:10,353 --> 00:00:11,796
+9
+00:00:12,843 --> 00:00:14,366
 I'm gonna be sick!
 
-11
-00:00:11,916 --> 00:00:13,556
+10
+00:00:14,406 --> 00:00:16,126
 Hang a giant ball inside!
 
-12
-00:00:13,676 --> 00:00:14,946
+11
+00:00:16,166 --> 00:00:17,436
 A wrecking ball?
 
-13
-00:00:14,946 --> 00:00:16,043
+12
+00:00:17,436 --> 00:00:18,613
 In my tower?!
 
+13
+00:00:18,733 --> 00:00:20,843
+Watch. The tower swings one way.
+
 14
-00:00:16,243 --> 00:00:16,873
-Watch.
+00:00:20,843 --> 00:00:22,683
+The heavy ball lags behind, and pulls
 
 15
-00:00:16,873 --> 00:00:18,353
-The tower swings one way.
+00:00:22,683 --> 00:00:24,590
+it back. Every swing gets smaller.
 
 16
-00:00:18,353 --> 00:00:19,793
-The heavy ball lags behind,
-
-17
-00:00:19,793 --> 00:00:20,693
-and pulls it back.
-
-18
-00:00:20,693 --> 00:00:22,020
-Every swing gets smaller.
-
-19
-00:00:22,320 --> 00:00:24,280
+00:00:24,810 --> 00:00:26,770
 Taipei 101 has a real one.
 
-20
-00:00:24,280 --> 00:00:26,734
-660 tons of steel, hanging near the top.
+17
+00:00:26,770 --> 00:00:28,680
+660 tons of steel, hanging
 
-21
-00:00:26,934 --> 00:00:27,564
-See?
+18
+00:00:28,680 --> 00:00:29,304
+near the top.
 
-22
-00:00:27,564 --> 00:00:28,254
-Perfect.
-
-23
-00:00:28,254 --> 00:00:29,824
-Uh, why are we leaning?
+19
+00:00:29,424 --> 00:00:32,395
+See? Perfect. Uh, why are we leaning?

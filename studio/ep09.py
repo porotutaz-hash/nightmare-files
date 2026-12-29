@@ -112,7 +112,7 @@ def cam(c,z,cx,cy):c.translate(540,960);c.scale(z,z);c.translate(-cx,-cy)
 def draw(c,t):
     j=max(i for i,(a,b) in enumerate(CUT) if b<=t);n,a=CUT[j];b=CUT[j+1][1] if j+1<len(CUT) else E.T;u=t-a;p=u/(b-a);tk=talk(t);bl=(t%2.6)<.1
     if n=='hook':
-        c.save();cam(c,lerp(1.12,1,ease(u/2.5)),540,960);plan(c,t,.02+.015*math.sin(t*9),1);cake(c,880,330,.9,t);eggpush(c,t);brickpush(c,t,360);c.restore()
+        c.save();cam(c,lerp(1.12,1,ease(u/2.5)),540,960);plan(c,t,.02+.015*math.sin(t*9),1);cake(c,905,500,.8,t);eggpush(c,t);brickpush(c,t,360);c.restore()
         pop(c,'LOCKED?',540,180,190,t,F('hook',2),(1,1,1),r=-.04,hold=F('hook',10)-F('hook',2));pop(c,'NOPE. 1 EGG.',540,180,170,t,F('hook',11),YEL,r=.03)
     elif n=='smell':
         c.rectangle(0,0,W,H);fs(c,h('8fd0c6'),0)
@@ -127,9 +127,9 @@ def draw(c,t):
         if k>0:
             for i,(x,y,r_) in enumerate(((640,880,16),(700,800,24))):el(c,x,y,r_*k,r_*k);fs(c,(1,1,1),8)
             el(c,800,560,215*k,170*k);fs(c,(1,1,1),12);cake(c,800,630,1.0*k,t)
-        pop(c,'BAM! BAM!',300,330,150,t,a+.05,YEL,r=-.12,hold=.9)
+        pop(c,'BAM! BAM!',350,330,125,t,a+.05,YEL,r=-.12,hold=.9)
     elif n=='hinge':
-        z=lerp(1,1.35,ease((t-F('n1',5))/1.2));c.save();cam(c,z,lerp(540,430,ease((t-F('n1',5))/1.2)),lerp(960,960,p));plan(c,t,.012,1);cake(c,880,330,.9,t);eggpush(c,t);brickpush(c,t,360)
+        z=lerp(1,1.35,ease((t-F('n1',5))/1.2));c.save();cam(c,z,lerp(540,430,ease((t-F('n1',5))/1.2)),lerp(960,960,p));plan(c,t,.012,1);cake(c,905,500,.8,t);eggpush(c,t);brickpush(c,t,360)
         if t>F('n1',11):
             g=1+.08*math.sin(t*12);el(c,HX,DY,78*g,78*g);c.set_source_rgb(*h('ff6a52'));c.set_line_width(15);c.stroke()
         c.restore();pop(c,'10X STRONGER',540,200,170,t,F('n1',2),h('ff8a72'),r=-.03,hold=F('n1',6)-F('n1',2));pop(c,'HINGE!',300,560,170,t,F('n1',11),h('ff6a52'),r=-.06)
@@ -147,15 +147,15 @@ def draw(c,t):
         egg2(c,890,650,1.25,'ok',t,(-.4,.7),None)
         pop(c,'X1',430,1190,190,t,a+.15,h('ff8a72'),r=-.04);k=(t-F('n2',8))/.2
         if k>0:
-            with at(c,440,470,back(k),None,-.05):text(c,'X15',0,110,330,h('8ff0c4'),28)
-        pop(c,'FAR FROM THE HINGE',540,215,105,t,F('n2',2),(1,1,1),r=0)
+            with at(c,440,490,back(k),None,-.05):text(c,'X15',0,95,270,h('8ff0c4'),28)
+        pop(c,'FAR FROM THE HINGE',540,190,105,t,F('n2',2),(1,1,1),r=0)
     elif n=='runup':
         rays(c,540,1000,('ff9d6c','ff8a52'),t*1.5);c.rectangle(-20,1330,1200,700);fs(c,h('cfd3da'),0);line(c,[(-20,1330),(1100,1330)],INK,11)
         w=t>F('k2',2);brick(c,540+(20*math.sin(t*30) if w else 0),1334,2.0,'mad',('flat',tk) if tk>.1 else 'sad',((-160,-20),(160,-60)),(.6,0),t,bl,leg=.5*math.sin(t*28) if w else 0,tilt=.1 if w else 0)
         if w:dust(c,420,1330,t,1.3,7)
         pop(c,'RUN-UP!',540,290,220,t,F('k2',4),YEL,r=-.05)
     elif n=='bonk':
-        v=t-HIT;jx,jy=jolt(t,HIT,40);c.save();c.translate(jx,jy);plan(c,t,.05*math.exp(-max(0,v)*9) if v>0 else 0,1);cake(c,880,330,.9,t);eggpush(c,t)
+        v=t-HIT;jx,jy=jolt(t,HIT,40);c.save();c.translate(jx,jy);plan(c,t,.05*math.exp(-max(0,v)*9) if v>0 else 0,1);cake(c,905,500,.8,t);eggpush(c,t)
         if v<0:
             k=(u/.42)**2;yy=lerp(1950,DY+300,k);brick(c,360,yy,1.12,'mad','laugh',((-150,-30),(150,-30)),(0,-.8),t,leg=math.sin(t*40))
             for i in range(4):line(c,[(230+i*85,yy+60),(230+i*85,yy+230)],(1,1,1),11)
@@ -164,9 +164,9 @@ def draw(c,t):
             star(c,360,DY+30,200*q+20,9,YEL,t*2,.6,11)
         c.restore();pop(c,'BONK!',620,560,270,t,HIT,YEL,r=-.08)
     elif n=='floor':
-        plan(c,t,0,0);cake(c,880,330,.9,t);eggpush(c,t)
-        with at(c,250,DY+420,1,1,-P/2+.05*math.sin(t*3)):brick(c,-130,240,1.1,'sad','sad',((-160,-40),(160,-40)),(.6*math.cos(t*9),.6*math.sin(t*9)),t)
-        for i in range(4):q=t*4+i*1.57;star(c,250+150*math.cos(q),DY+250+40*math.sin(q),27,5,YEL,q,.5,7)
+        plan(c,t,0,0);cake(c,905,500,.8,t);eggpush(c,t)
+        with at(c,250,DY+300,1,1,-P/2+.05*math.sin(t*3)):brick(c,-130,240,1.1,'sad','sad',((-160,-40),(160,-40)),(.6*math.cos(t*9),.6*math.sin(t*9)),t)
+        for i in range(4):q=t*4+i*1.57;star(c,250+150*math.cos(q),DY+120+40*math.sin(q),27,5,YEL,q,.5,7)
         pop(c,'STILL SHUT.',540,200,190,t,S('n3'),(1,1,1),r=-.03)
     elif n=='tip':
         rays(c,540,1000,('7ee0d2','66d3c4'),t*2);c.rectangle(-20,1330,1200,700);fs(c,h('5fbf5a'),0);line(c,[(-20,1330),(1100,1330)],INK,11)
@@ -177,7 +177,7 @@ def draw(c,t):
         k=ease((t-F('n4',2))/(PUSH-F('n4',2)+.3));x=lerp(360,720,k);an=.02 if t<PUSH+.3 else lerp(.02,.30,ease((t-PUSH-.3)/(F('n4',9)-PUSH)))
         g=N('n4')+.02
         if t>g:an=lerp(.30,1.25,ease((t-g)/.3))
-        dx,dy=onDoor(470,an);plan(c,t,an,1);cake(c,880,330 if an<.7 else 330,.9,t)
+        dx,dy=onDoor(470,an);plan(c,t,an,1);cake(c,905,500,.8,t)
         eggpush(c,t,an,'scared' if an>.05 or t>PUSH else 'ok')
         brickpush(c,t,min(x,dx),feet=DY+392*1.12-14-(DY-dy)*.85*(1 if t>PUSH else 0),mood='mad' if t<PUSH else 'up',mo=('o',.5) if t<PUSH else 'laugh')
         pop(c,'SAME DOOR',540,190,170,t,S('n4'),(1,1,1),r=-.03,hold=F('n4',2)-S('n4'));pop(c,'SAME BRICK',540,190,170,t,F('n4',2),(1,1,1),r=.03,hold=PUSH-F('n4',2));pop(c,'NEW SPOT!',540,190,190,t,PUSH,YEL,r=-.04,hold=OPEN-PUSH)
@@ -209,7 +209,6 @@ def draw(c,t):
                 brick(c,215,1334,1.35,'sad','o',((-150,-60),(150,-60)),(.8,-.1),t,bl);confetti(c,t,a-.4,46);pop(c,'BRICK!',640,520,170,t,F('n5',5),YEL,r=-.05)
             else:
                 k=ease((t-F('k4',4))/.9);x=lerp(215,60,k);c.save();c.rectangle(-50,0,1200,H);c.clip();brick(c,x,1334,1.35,'sad',('sad',tk) if tk>.12 else 'sad',((-60,-30),(60,-30)),(.8,.3) if k<.2 else (.8,-.2),t,bl,leg=.4*math.sin(t*12) if 0<k<1 else 0);c.restore()
-                pop(c,'...',760,620,220,t,a+.1,(1,1,1),r=0)
 def sound():
     s=Snd(E.T,19);beat=np.zeros(s.N);t=0;n=0;st=60/126/2
     def put(t,a,g):
