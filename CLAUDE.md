@@ -6,11 +6,13 @@ Bolt (boulon) contre Brick (brique têtue), et l'œuf. Duels animés avec de la 
 ## Où on en est (28 décembre 2026)
 - Publiées : `hv2IN_xy4M8` (la voiture), `jZAq_E0Eajc` (The Bridge 1), `twBWmOPIBYY` (The Bridge 2).
 - Publiées aussi le 28/12 : `mLCUyXn3_W8` (The Bridge 3), `nNztvdQnEPU` (la maison et le séisme).
-- Programmées dans PostWharf (Paris, 19 h) : 29/12 Can a Brick Float (`post_9c497eb2a8e3`), 30/12 la boule dans la tour (`post_f61bdf5be63d`), 31/12 1 Egg vs a Truck (`post_9857abd50f27`). Rien après.
-- Les deux premières ont été raccourcies (fichiers `-v2`) : fin sur le gag, plus de vote. NE PLUS poster de commentaire de vote.
+- Publiée le 29/12 : `B0OpkaY2XtQ` (Can a Brick Float).
+- Programmées dans PostWharf (Paris, 19 h) : 30/12 la boule dans la tour (`post_f61bdf5be63d`), 31/12 1 Egg vs a Truck (`post_9857abd50f27`). Rien après.
+- Le 29/12, débuts refaits (`ball-in-the-tower-v3`, `egg-vs-truck-v2`) : la scène la plus forte et une phrase affirmative dès la première image, car 44 % des gens balayaient au début. Plus de question en ouverture.
+- `ep09` (la porte, l'œuf et la fête surprise) est rendue, EN ATTENTE D'ACCORD. NE PLUS poster de commentaire de vote.
 - Après chaque sortie : vérifier qu'elle est publique, importer le `.srt`, relever les chiffres.
 - **Nouveau format (28/12 au soir)** : un duel complet par vidéo, duel visible dès la première image, gagnant révélé à la fin, plus de vote A/B ni de suite. Le gagnant et le type de défi changent. Shorts seulement, 25 à 50 s.
-- `ep08` (« 1 Egg vs a Truck: Tug of War ») : accord donné le 28/12, programmée. Bannière et description changées aussi. Garder les mêmes voix. Suivantes : la porte contre le géant, puis le pont de glace à la sciure.
+- `ep08` (« 1 Egg vs a Truck: Tug of War ») : accord donné le 28/12, programmée. Bannière et description changées aussi. Garder les mêmes voix. Suivante : le pont de glace à la sciure.
 - Stratégie, 30 idées et plan 90 jours : https://claude.ai/artifact/Ya2yuxgD6p7KowE9xdhkhZ
 - Vérifier la concurrence d'un sujet par l'API YouTube avant de le produire.
 
