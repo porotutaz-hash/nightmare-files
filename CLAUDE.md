@@ -7,7 +7,8 @@ Bolt (boulon) contre Brick (brique têtue), et l'œuf. Duels animés avec de la 
 - Publiées : `hv2IN_xy4M8` (la voiture), `jZAq_E0Eajc` (The Bridge 1), `twBWmOPIBYY` (The Bridge 2).
 - Publiées aussi le 28/12 : `mLCUyXn3_W8` (The Bridge 3), `nNztvdQnEPU` (la maison et le séisme).
 - Publiée le 29/12 : `B0OpkaY2XtQ` (Can a Brick Float).
-- Programmées dans PostWharf (Paris, 19 h) : 30/12 la boule dans la tour (`post_f61bdf5be63d`), 31/12 1 Egg vs a Truck (`post_9857abd50f27`), 01/01 la porte (`post_ac9f780b5048`, accord donné le 29/12).
+- Publiée le 30/12 : `4NLYlCcpKOo` (la boule dans la tour). `.srt` à importer (Chrome absent le 30/12 à 19 h 25).
+- Programmées dans PostWharf (Paris, 19 h) : 31/12 1 Egg vs a Truck (`post_9857abd50f27`), 01/01 la porte (`post_ac9f780b5048`, accord donné le 29/12).
 - Le 29/12, débuts refaits (`ball-in-the-tower-v3`, `egg-vs-truck-v3`) : la scène la plus forte et une phrase affirmative dès la première image, car 44 % des gens balayaient au début. Plus de question en ouverture.
 - **Psychologie (29/12)** : rôle dans `.claude/agents/etudiant-psychologie.md`. `ep08` et `ep09` ont un indice posé tôt et résolu à la fin, puis 2 s d'annonce du prochain épisode avec « Subscribe to see who wins ». L'annonce promet : ep08 -> la porte, ep09 -> pont de glace contre camion. NE PAS changer cet ordre. `ep07` n'a pas d'annonce : elle sert de comparaison. Bilan sur 6 vidéos en alternant avec et sans annonce.
 - `ep10` (pont de glace : pur ou sciure, sans annonce à la fin, pour comparer) est acceptée et programmée le 02/01 à 19 h. Elle est promise par `ep09`. Rien après.
