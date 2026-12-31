@@ -112,8 +112,20 @@ def cam(c,z,cx,cy):c.translate(540,960);c.scale(z,z);c.translate(-cx,-cy)
 def draw(c,t):
     j=max(i for i,(a,b) in enumerate(CUT) if b<=t);n,a=CUT[j];b=CUT[j+1][1] if j+1<len(CUT) else E.T;u=t-a;p=u/(b-a);tk=talk(t);bl=(t%2.6)<.1
     if n=='hook':
-        c.save();cam(c,lerp(1.12,1,ease(u/2.5)),540,960);plan(c,t,.02+.015*math.sin(t*9),1);cake(c,905,500,.8,t);eggpush(c,t);brickpush(c,t,360);c.restore()
-        pop(c,'LOCKED?',540,180,190,t,F('hook',2),(1,1,1),r=-.04,hold=F('hook',10)-F('hook',2));pop(c,'NOPE. 1 EGG.',540,180,170,t,F('hook',11),YEL,r=.03)
+        # one clear picture: cut-away wall, egg inside, Brick outside, big faces, no title
+        j=5*math.sin(t*46);sky(c,t);c.rectangle(-20,-20,440,1360);fs(c,h('f6d7a0'),0)
+        for i in range(4):line(c,[(i*110+30,0),(i*110+30,1330)],h('efc985'),9)
+        rr(c,20,770,250,30,8);fs(c,h('b57a48'),10);cake(c,140,758,.8,t)
+        c.rectangle(-20,1330,440,700);fs(c,h('b57a48'),0);c.rectangle(420,1330,800,700);fs(c,h('5fbf5a'),0);line(c,[(-20,1330),(1100,1330)],INK,11)
+        rr(c,385,-40,80,500,6);fs(c,h('8a93a3'),13)
+        with at(c,j*.5,0):
+            rr(c,390,462,70,868,8);fs(c,h('a8663a'),13);line(c,[(412,500),(412,1290)],h('c98350'),9)
+            for x in(376,474):el(c,x,1010,19,19);fs(c,YEL,9)
+        egg2(c,205,1334,1.75,'ok' if t<F('hook',8) else ('scared' if t<F('hook',10) else 'ok'),t,(.85,-.25),None)
+        for q in(0,1):limb(c,[(285,1195-q*30),(382+j*.5,1150-q*80)],CREAM,18);el(c,382+j*.5,1150-q*80,22,22);fs(c,CREAM,8)
+        brick(c,775+j,1334,2.0,'mad',('o',.55+.3*abs(math.sin(t*9))),((-150,-30),(-146,55)),(-.8,.1),t,tilt=-.09,leg=-.3)
+        for i in range(3):
+            z=(t*1.6+i*.33)%1;el(c,800+i*90,640-130*z,11,17);fs(c,h('6ec6f5'),7)
     elif n=='smell':
         c.rectangle(0,0,W,H);fs(c,h('8fd0c6'),0)
         for i in range(8):line(c,[(0,i*170+40),(W,i*170+40)],h('7cc2b7'),7)

@@ -140,11 +140,16 @@ def label(c,s,x,y,sz,bgc):
 def draw(c,t):
     j=max(i for i,(a,b) in enumerate(CUT) if b<=t);n,a=CUT[j];b=CUT[j+1][1] if j+1<len(CUT) else E.T;u=t-a;p=u/(b-a);tk=talk(t);bl=(t%2.6)<.1
     if n=='hook':
-        x=lerp(300,470,p);dp=6*abs(math.sin(t*7))
-        c.save();c.rectangle(0,0,W,750);c.clip();c.translate(0,-440);scene(c,t,1000,'pure',x,('up','laugh',(.6,.2)),crack=.35*p);c.restore()
-        c.save();c.rectangle(0,750,W,1200);c.clip();c.translate(0,240);scene(c,t+3,1000,'saw',x,('sad','o',(.6,.2)));c.restore()
-        line(c,[(-10,750),(1100,750)],(1,1,1),20)
-        label(c,'PURE ICE',300,90,130,h('bfe9ff'));label(c,'ICE + SAWDUST',400,845,120,YEL)
+        # one clear picture at a time: Brick's truck on cracking ice, then Bolt's ugly bridge
+        w=F('hook',5)
+        if t<w:
+            c.save();c.translate(540,1230);c.scale(1.55,1.55);c.translate(-520,-1010);j_=2*math.sin(t*40)
+            scene(c,t,1010,'pure',500+30*t/w+j_*.4,('up','laugh' if t<w*.6 else 'o',(.5,.2) if t<w*.6 else (0,.9)),crack=lerp(.25,.85,t/w),wheelturn=t*3)
+            for i in range(3):crackline(c,430+i*95,1010,118,cl(t/w*1.2-.2*i),.8)
+            c.restore()
+        else:
+            u2=t-w;c.save();c.translate(540,1230);c.scale(1.55,1.55);c.translate(-520,-1010);scene(c,t+3,1010,'saw',None)
+            bolt(c,450,1012,1.0,'sad' if u2<.7 else 'up','flat' if u2<.7 else 'smile',((-110,-60),(110,-60)),(0,.8) if u2<.7 else (0,0),t);egg2(c,630,1012,.85,'ok',t,(-.5,.5),None);c.restore()
     elif n=='mock':
         rays(c,540,1000,('ff9d6c','ff8a52'),t*1.5);c.rectangle(-20,1330,1200,700);fs(c,(1,1,1),0);line(c,[(-20,1330),(1100,1330)],INK,11)
         s_=abs(math.sin(t*10));brick(c,360,1334,1.8,'up',('laugh' if tk<.12 else ('smile',tk)),((-150,-60),(190,-110-14*s_)),(.9,.1),t,sq=1-.04*s_)
