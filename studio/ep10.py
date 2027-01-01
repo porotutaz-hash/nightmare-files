@@ -143,9 +143,16 @@ def draw(c,t):
         # one clear picture at a time: Brick's truck on cracking ice, then Bolt's ugly bridge
         w=F('hook',5)
         if t<w:
-            c.save();c.translate(540,1230);c.scale(1.55,1.55);c.translate(-520,-1010);j_=2*math.sin(t*40)
-            scene(c,t,1010,'pure',500+30*t/w+j_*.4,('up','laugh' if t<w*.6 else 'o',(.5,.2) if t<w*.6 else (0,.9)),crack=lerp(.25,.85,t/w),wheelturn=t*3)
-            for i in range(3):crackline(c,430+i*95,1010,118,cl(t/w*1.2-.2*i),.8)
+            # first frame = the craziest moment, readable with the sound off: truck wedged in the broken bridge
+            j_=5*math.sin(t*42);q=.30+.03*math.sin(t*11);c.save();c.translate(540,1000);c.scale(1.35,1.35);c.translate(-540,-1010)
+            scene(c,t,1010,'pure',None,brk=q)
+            with at(c,540+j_*.6,1118+6*math.sin(t*9),1,1,.16+.03*math.sin(t*13)):truck(c,0,0,.9,t*30,t,('sad',('o',.9),(.1,.9)),shake=1)
+            for i in range(6):
+                z=(t*1.1+i*.17)%1;yy=1180+190*z
+                with at(c,400+i*58,yy,1,1,z*5+i):rr(c,-18,-14,36,28,5);fs(c,h('bfe9ff'),8)
+            for sg in(0,1):   # two hungry fins circling right below
+                x=540+250*math.cos(t*1.8+sg*P);y=1392+14*math.sin(t*3+sg);d=1 if math.sin(t*1.8+sg*P)<0 else -1
+                poly(c,[(x-46*d,y),(x+8*d,y-84),(x+48*d,y)]);fs(c,h('5f6d85'),10);line(c,[(x-80,y+4),(x+80,y+4)],(1,1,1),9)
             c.restore()
         else:
             u2=t-w;c.save();c.translate(540,1230);c.scale(1.55,1.55);c.translate(-520,-1010);scene(c,t+3,1010,'saw',None)
@@ -248,7 +255,7 @@ def sound():
     for x,y in((F('n1',8),C0['ugly']),(F('n2',7),F('n2',13)),(C0['end'],E.T)):g[int(x*SR):int(y*SR)]=.12
     s.mus=beat*.18*g
     def ice(t,g=1):q=s.q(.5);s.add(t,(np.sin(2*P*(1900*q-900*q*q))*np.exp(-q*14)+.6*np.sin(2*P*2700*q)*np.exp(-q*22))*.5+s.f(s.n(.5),[2500,9000])*np.exp(-q*40)*.6,g)
-    s.motor(0,C0['mock'],.7,70,120);ice(.6,.4);s.popp(F('hook',5),.7,600);s.popp(F('k1',2),.7,360);s.ding(F('b1',1),.6)
+    s.motor(0,F('hook',5),.9,140,230);s.crunch(0,.5,.9);s.boom(0,.9);ice(0,.9);ice(.7,.6);ice(1.3,.6);s.popp(F('hook',5),.7,600);s.popp(F('k1',2),.7,360);s.ding(F('b1',1),.6)
     for i in range(8):s.crunch(C0['saw']+.1+i*.2,.1,.35)
     s.motor(C0['first'],C0['zoom1']-C0['first'],.8,80,130);ice(F('n1',8),.8)
     for i in range(6):ice(F('n1',10)+i*.2,.5+.1*i)
