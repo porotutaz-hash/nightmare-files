@@ -12,6 +12,14 @@ Bolt (boulon) contre Brick (brique têtue), et l'œuf. Duels animés avec de la 
 - Programmées dans PostWharf (Paris, 19 h) : 02/01 le pont de glace (`post_539c24b5752f`), 01/01 la porte (`post_ac9f780b5048`, accord donné le 29/12).
 - Le 29/12, débuts refaits (`ball-in-the-tower-v3`, `egg-vs-truck-v3`) : la scène la plus forte et une phrase affirmative dès la première image, car 44 % des gens balayaient au début. Plus de question en ouverture.
 - **Leçon du 31/12 : le début agité de la tour a échoué** : 47,1 % restent, contre 55 à 65 % avant ; l'œuf contre le camion 51,8 % à 25 min (à revoir). Hypothèse : trop de choses à l'écran, personnages trop petits. Débuts de `ep09` et `ep10` refaits : une seule image claire, gros visages, aucun titre (`egg-vs-door-v2`, `ice-bridge-vs-truck-v2`). À vérifier.
+- **Méthode depuis le 01/01/2027** (vidéos de Tested for Creators choisies par le propriétaire, 3 098 Shorts étudiés ; corrélations, pas des preuves) :
+  - Une recette comprise en une seconde, répétée avec une nouvelle idée : la série « 1 Egg vs ... ».
+  - Première image lisible SANS LE SON : le moment le plus fou tout de suite, en grand, l'explication après.
+  - Idée = chose que tout le monde connaît + « attends, quoi ? ». Sinon, ne pas la produire.
+  - L'heure, le jour et la durée ne comptent presque pas. Un hashtag dans le titre aide à peine (`#animation`).
+  - Notre normale : environ 1 300 vues. Une étincelle = 4 000 vues : faire alors 3 à 5 suites proches. Changer de recette seulement si rien ne bouge après 20 à 30 Shorts.
+  - Ne pas attendre les Shorts bloqués ; ne pas tout changer après un échec.
+  - `ep08` après 21 h : 56,8 % restent, 30 s sur 37, 10 j'aime. `ep10` refaite (`ice-bridge-vs-truck-v3`). Titres de `ep09` et `ep10` et description de la chaîne changés le 01/01.
 - **Psychologie (29/12)** : rôle dans `.claude/agents/etudiant-psychologie.md`. `ep08` et `ep09` ont un indice posé tôt et résolu à la fin, puis 2 s d'annonce du prochain épisode avec « Subscribe to see who wins ». L'annonce promet : ep08 -> la porte, ep09 -> pont de glace contre camion. NE PAS changer cet ordre. `ep07` n'a pas d'annonce : elle sert de comparaison. Bilan sur 6 vidéos en alternant avec et sans annonce.
 - `ep10` (pont de glace : pur ou sciure, sans annonce à la fin, pour comparer) est acceptée et programmée le 02/01 à 19 h. Elle est promise par `ep09`. Rien après.
 - Le 29/12, le propriétaire laisse l'équipe analyser et modifier la programmation des vidéos déjà acceptées sans demander. Une nouvelle vidéo lui est montrée avant.
