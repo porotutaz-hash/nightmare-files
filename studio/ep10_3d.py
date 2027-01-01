@@ -53,6 +53,13 @@ def lit(f,wd):
         c.identity_matrix();q=C.LinearGradient(150,700,950,1450);q.add_color_stop_rgba(0,1,.96,.82,.20);q.add_color_stop_rgba(.45,1,1,1,0);q.add_color_stop_rgba(1,.03,.10,.32,.34);c.set_source(q);c.paint();c.restore();c.set_operator(C.OPERATOR_OVER);c.pop_group_to_source();c.paint()
     return k
 M.scene,M.slab=scene,slab;M.truck=lit(M.truck,430);M.bolt=lit(M.bolt,110);M.egg2=lit(M.egg2,90)
+_fs=M.fs
+def fs2(c,col,lw=9,*a,**k):   # close-ups: real ice / sawdust texture instead of a flat colour
+    kind={h('bfe9ff'):'pure',h('e3bd84'):'saw'}.get(tuple(col)) if lw==0 else None
+    if not kind:return _fs(c,col,lw,*a,**k)
+    c.save();c.clip();c.scale(2.4,12.8);c.set_source_surface(TEX[kind],-170,0);c.paint();c.restore();c.new_path()
+    c.save();c.rectangle(0,0,W,H);c.set_source_rgba(1,1,1,.30);c.fill();c.restore()
+M.fs=fs2
 if __name__=='__main__':
     print({k:round(v,2) for k,v in C0.items()},E.T)
     m=sys.argv[1]
